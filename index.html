@@ -285,8 +285,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
       <div class="err" id="eClass" aria-live="polite"></div>
       <div class="olabel">Chế độ</div>
       <div class="seg" role="group" aria-label="Chế độ">
-        <button type="button" data-mode="mock" aria-pressed="true">Phỏng vấn thử<small>Hỏi liền mạch, chấm cuối buổi</small></button>
-        <button type="button" data-mode="practice" aria-pressed="false">Luyện tập<small>Chấm và gợi ý sau từng câu</small></button>
+        <button type="button" data-mode="practice" aria-pressed="true">Luyện tập<small>Có câu trả lời gợi ý ngay sau từng câu</small></button>
+        <button type="button" data-mode="mock" aria-pressed="false">Phỏng vấn thử<small>Hỏi liền mạch, xem gợi ý cuối buổi</small></button>
       </div>
       <details class="opts" id="opts">
         <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>Tùy chỉnh buổi phỏng vấn</summary>
@@ -858,7 +858,8 @@ const ICON={check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 /* ---------- settings ---------- */
 const saved=store.get();
-const S=Object.assign({name:'',cls:'',mode:'mock',count:8,order:'random',groups:Object.keys(GROUPS),voice:'auto',cvoice:'airy',rate:1},saved.settings||{});
+const S=Object.assign({name:'',cls:'',mode:'practice',count:8,order:'random',groups:Object.keys(GROUPS),voice:'auto',cvoice:'airy',rate:1},saved.settings||{});
+if(!S.v2){S.mode='practice';S.v2=true;}
 let history=saved.history||[];
 function persist(){store.set({settings:S,history});}
 
@@ -1182,7 +1183,7 @@ function stopMedia(){
 $('#bStop').addEventListener('click',()=>endAnswer(false));
 $('#bClear').addEventListener('click',()=>{if(rec.active)return;$('#ansText').value='';$('#partial').textContent='';resetTimer();hideNote();});
 $('#bDone').addEventListener('click',()=>endAnswer(false));
-$('#bSkip').addEventListener('click',()=>{if(rec.active)stopAll();stopSpeak();sess.answers[sess.i]={text:'',secs:0,spoken:false};next();});
+$('#bSkip').addEventListener('click',async()=>{if(rec.active)await stopAll();stopSpeak();setRecUI(false);resetTimer();sess.answers[sess.i]={text:'',secs:0,spoken:false};if(sess.mode==='practice')showPracticeFeedback();else next();});
 async function stopAll(){
   rec.active=false;clearInterval(rec.timer);clearInterval(rec.cdTimer);$('#countdown').classList.add('hidden');
   const p=[];
@@ -1282,7 +1283,7 @@ function renderResults(){
   const col=sm.avg>=8.5?'var(--good)':sm.avg>=7?'var(--brand2)':sm.avg>=5.5?'var(--warn)':'var(--bad)';
   const best=sess.results.reduce((b,r,i)=>r.total>(b?b.r.total:-1)?{r,i}:b,null);
   const worst=sess.results.reduce((b,r,i)=>r.total<(b?b.r.total:99)?{r,i}:b,null);
-  let msg=sm.avg>=8.5?'Rất thuyết phục! Em đã sẵn sàng trước Ban Giám khảo.':sm.avg>=7?'Tốt lắm. Luyện thêm vài câu yếu là em sẽ rất chắc.':sm.avg>=5.5?'Khá. Em cần thêm số liệu và trả lời thẳng vào câu hỏi hơn.':'Em cần luyện thêm. Đọc kỹ câu mẫu rồi thử lại các câu dưới 6 điểm nhé.';
+  let msg=sm.avg>=8.5?'Rất thuyết phục! Em đã sẵn sàng trước Ban Giám khảo.':sm.avg>=7?'Tốt lắm. Luyện thêm vài câu yếu là em sẽ rất chắc.':sm.avg>=5.5?'Khá. Em cần thêm số liệu và trả lời thẳng vào câu hỏi hơn.':'Em cần luyện thêm. Đọc kỹ câu gợi ý rồi thử lại các câu dưới 6 điểm nhé.';
   $('#sumCard').innerHTML=`
    <div class="score-big"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" stroke="var(--ring-track)"/><circle cx="75" cy="75" r="62" stroke="${col}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sm.avg/10)}"/></svg><div class="v"><div><b>${fmt(sm.avg)}</b><small>trên 10 điểm</small></div></div></div>
    <div>
@@ -1319,11 +1320,11 @@ function resultCard(q,r,i,ans,open){
   d.innerHTML=`<summary><span class="sc ${cls}">${fmt(sc)}</span><span class="qt"><small>Câu ${i+1} · ${esc(GROUPS[q.g])}</small>${esc(q.q)}</span>${ICON.chev}</summary>
   <div class="qbody">
     <div class="box"><h4>CÂU TRẢ LỜI CỦA EM${r.empty?'':` · khoảng ${r.secs} giây (${esc(r.secsKind==='đo'?'đo bằng đồng hồ':'ước tính theo số chữ')})`}</h4><p>${r.text?esc(r.text):'<span class="muted">Chưa trả lời</span>'}</p>${ans&&ans.audio?`<audio controls src="${esc(ans.audio)}" style="width:100%;margin-top:8px"></audio>`:''}</div>
+    <div class="box model"><h4>CÂU TRẢ LỜI GỢI Ý · khoảng ${modelSecs} giây${r.miss.length&&!r.empty?' · phần tô màu là ý em còn thiếu':''}</h4><p>${r.empty?esc(q.a):highlight(q.a,r.miss)}</p>
+      <div class="row" style="margin-top:10px"><button class="btn" type="button" data-say="${esc(q.id)}">${ICON.spk}Nghe câu gợi ý</button></div></div>
     <div class="mini">${CRIT.map(([k,l])=>r.crit[k].max?`<div>${l}<b>${fmt(r.crit[k].got)}/${fmt(r.crit[k].max)}</b><div class="bar"><i style="width:${Math.round(r.crit[k].got/r.crit[k].max*100)}%"></i></div></div>`:'').join('')}</div>
     <div><h4 style="margin:0 0 6px;font-size:13px;color:var(--muted)">CÁC Ý GIÁM KHẢO MONG ĐỢI</h4><div class="pts">${r.hits.map(p=>`<span class="pt hit">${ICON.check}${esc(p.t)}</span>`).join('')}${r.miss.map(p=>`<span class="pt miss">${ICON.x}${esc(p.t)}</span>`).join('')}</div></div>
     <div class="box"><h4>GỢI Ý ĐỂ HAY HƠN</h4><ul class="tips">${r.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
-    <div class="box model"><h4>CÂU TRẢ LỜI MẪU · khoảng ${modelSecs} giây${r.miss.length&&!r.empty?' · phần tô màu là ý em còn thiếu':''}</h4><p>${r.empty?esc(q.a):highlight(q.a,r.miss)}</p>
-      <div class="row" style="margin-top:10px"><button class="btn" type="button" data-say="${esc(q.id)}">${ICON.spk}Nghe câu mẫu</button></div></div>
     <div class="box claudebox hidden" data-claude="${esc(q.id)}"><h4>CLAUDE NHẬN XÉT</h4><p class="cl-n"></p><p class="cl-g" style="margin-top:8px"></p></div>
   </div>`;
   d.querySelector('[data-say]').addEventListener('click',()=>speak(q.a,q.en?'en':'vi'));
