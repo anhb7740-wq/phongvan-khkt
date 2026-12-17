@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Luyện phỏng vấn KHKT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f2;--surface:#ffffff;--surface2:#eef2ef;--ink:#11302f;--muted:#55686a;--line:#d9ded8;
+  --brand:#0b4f55;--brand2:#127079;--brand-ink:#ffffff;--brand-soft:#e2eeec;--accent:#d63f73;--accent-soft:#fbe5ee;
+  --good:#22774a;--good-soft:#e2f2e8;--warn:#9a6510;--warn-soft:#fbf0dc;--bad:#b23434;--bad-soft:#f9e3e3;
+  --shadow:0 1px 2px rgba(10,40,40,.06),0 10px 30px rgba(10,40,40,.08);
+  --ring-track:#e3e8e4;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#0a1d1f;--surface:#11292c;--surface2:#163437;--ink:#e5efed;--muted:#9db3b0;--line:#264649;
+  --brand:#3aa6aa;--brand2:#56c0c3;--brand-ink:#04201f;--brand-soft:#173b3e;--accent:#f0739c;--accent-soft:#3c1d2a;
+  --good:#6cd19a;--good-soft:#173a29;--warn:#f0b557;--warn-soft:#3b2d14;--bad:#f08080;--bad-soft:#3d1c1c;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);--ring-track:#22413f;color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+  --bg:#0a1d1f;--surface:#11292c;--surface2:#163437;--ink:#e5efed;--muted:#9db3b0;--line:#264649;
+  --brand:#3aa6aa;--brand2:#56c0c3;--brand-ink:#04201f;--brand-soft:#173b3e;--accent:#f0739c;--accent-soft:#3c1d2a;
+  --good:#6cd19a;--good-soft:#173a29;--warn:#f0b557;--warn-soft:#3b2d14;--bad:#f08080;--bad-soft:#3d1c1c;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);--ring-track:#22413f;color-scheme:dark;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 18px 64px}
+h1,h2,h3{line-height:1.2;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:600;transition:transform .12s,background .2s,border-color .2s}
+.btn:hover{border-color:var(--brand2)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{background:var(--brand2)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--ink);background:var(--surface2)}
+.btn.big{min-height:60px;padding:14px 26px;font-size:18px;border-radius:18px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* Home */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand .logo{width:38px;height:38px;border-radius:12px;background:var(--brand);display:grid;place-items:center}
+.brand .logo svg{width:22px;height:22px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.hero-l{padding:6px 4px}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--brand2)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 16px;max-width:34em}
+.scene{width:100%;height:auto;border-radius:22px;display:block;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.steps div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.steps b{display:block;color:var(--brand2);font-size:13px}
+.form{padding:22px}
+.form h2{font-size:22px;margin-bottom:4px}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+.input{width:100%;min-height:50px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:16px}
+.input:focus{border-color:var(--brand2);outline:none;box-shadow:0 0 0 4px var(--brand-soft)}
+.err{color:var(--bad);font-size:14px;margin-top:6px;min-height:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface2);padding:5px;border-radius:16px}
+.seg button{min-height:52px;border:0;border-radius:12px;background:transparent;font-weight:600;padding:8px 10px;line-height:1.25}
+.seg button small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--surface);box-shadow:var(--shadow);color:var(--brand2)}
+details.opts{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details.opts summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details.opts summary::-webkit-details-marker{display:none}
+details.opts summary svg{width:18px;height:18px;transition:transform .2s}
+details[open].opts summary svg{transform:rotate(90deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:500;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--brand2);background:var(--brand-soft);color:var(--brand2);font-weight:600}
+.olabel{font-weight:600;font-size:14px;margin:14px 0 8px;color:var(--muted)}
+select.input{appearance:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.capline{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted);margin-top:14px;background:var(--surface2);padding:10px 12px;border-radius:12px}
+.capline svg{width:18px;height:18px;flex:none;margin-top:2px}
+.startbtn{width:100%;margin-top:18px}
+.section{margin-top:34px}
+.section h2{font-size:24px;margin-bottom:12px}
+.gold{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gold .g{padding:14px}
+.gold .num{font-size:22px;font-weight:800;color:var(--brand2);font-variant-numeric:tabular-nums}
+.gold .lab{font-size:14px;color:var(--muted)}
+.rules{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rules li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.rules b{color:var(--accent)}
+.hist{padding:6px 0}
+.hist .it{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.hist .it:last-child{border-bottom:0}
+.bank details.q{border-bottom:1px solid var(--line)}
+.bank details.q:last-child{border-bottom:0}
+.bank summary{cursor:pointer;padding:12px 16px;min-height:44px;display:flex;gap:10px;align-items:flex-start}
+.bank summary .no{flex:none;font-weight:700;color:var(--brand2);min-width:38px}
+.bank .body{padding:0 16px 14px 64px;font-size:15px}
+.bank h3{font-size:16px;padding:14px 16px 6px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
+.tag.g{background:var(--brand-soft);color:var(--brand2)}
+
+/* Run */
+.runbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog{flex:1}
+.prog .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
+.bar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--accent));border-radius:99px;transition:width .5s}
+.stage{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+.judge{padding:22px;position:relative;overflow:hidden}
+.judge-head{display:flex;align-items:center;gap:12px}
+.avatar{width:58px;height:58px;border-radius:50%;background:var(--brand);display:grid;place-items:center;position:relative;flex:none}
+.avatar svg{width:34px;height:34px}
+.avatar::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);opacity:0}
+.talking .avatar::after{animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.25)}}
+.judge-head .who{font-weight:700}
+.judge-head .st{font-size:14px;color:var(--muted)}
+.wave{display:inline-flex;gap:3px;align-items:flex-end;height:14px;margin-left:6px;vertical-align:middle}
+.wave i{width:3px;background:var(--accent);border-radius:2px;height:4px}
+.talking .wave i{animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s!important}.wave i:nth-child(3){animation-delay:.3s!important}.wave i:nth-child(4){animation-delay:.45s!important}
+@keyframes wv{0%,100%{height:4px}50%{height:14px}}
+.qtext{font-size:clamp(21px,2.6vw,27px);font-weight:700;line-height:1.38;margin:18px 0 12px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans{padding:22px;display:flex;flex-direction:column;gap:14px}
+.recrow{display:flex;align-items:center;gap:18px}
+.ring{width:104px;height:104px;position:relative;flex:none}
+.ring svg{width:104px;height:104px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .tr{stroke:var(--ring-track)}
+.ring .pg{stroke:var(--brand2);stroke-linecap:round;transition:stroke-dashoffset .3s,stroke .3s}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;line-height:1}
+.ring .t small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:3px}
+.recinfo{flex:1;min-width:0}
+.recinfo .s1{font-weight:700}
+.recinfo .s2{font-size:14px;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--bad);font-weight:700}
+.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--bad);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+textarea.input{min-height:150px;resize:vertical;line-height:1.55}
+.partial{font-size:15px;color:var(--brand2);font-style:italic;min-height:0}
+.count{position:absolute;inset:0;background:color-mix(in srgb,var(--surface) 88%,transparent);display:grid;place-items:center;border-radius:20px;z-index:3}
+.count b{font-size:84px;font-weight:800;color:var(--accent);line-height:1}
+.count span{display:block;text-align:center;font-weight:600;color:var(--muted)}
+.ans{position:relative}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions .btn{flex:1 1 auto}
+.note{font-size:14px;padding:10px 12px;border-radius:12px;background:var(--warn-soft);color:var(--ink)}
+.note.ok{background:var(--good-soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:50;box-shadow:var(--shadow);max-width:90vw}
+
+/* Submit & results */
+.sublist{padding:4px 0}
+.sublist .it{padding:14px 18px;border-bottom:1px solid var(--line)}
+.sublist .it:last-child{border-bottom:0}
+.sublist .q{font-weight:600}
+.sublist .a{color:var(--muted);font-size:15px;margin-top:4px;white-space:pre-wrap}
+.sublist .a.none{color:var(--bad)}
+.sum{padding:24px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.score-big{width:150px;height:150px;position:relative}
+.score-big svg{width:150px;height:150px;transform:rotate(-90deg)}
+.score-big circle{fill:none;stroke-width:12}
+.score-big .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.score-big .v b{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.score-big .v small{display:block;color:var(--muted);font-size:14px}
+.gradepill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.gp-x{background:var(--good-soft);color:var(--good)}.gp-t{background:var(--brand-soft);color:var(--brand2)}.gp-k{background:var(--warn-soft);color:var(--warn)}.gp-c{background:var(--bad-soft);color:var(--bad)}
+.crits{display:grid;gap:10px;margin-top:14px}
+.crit .l{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:5px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+.stats b{color:var(--ink);font-size:16px}
+.qres{margin-top:12px;overflow:hidden}
+.qres>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:14px;align-items:center;min-height:56px}
+.qres>summary::-webkit-details-marker{display:none}
+.qres .sc{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.qres .qt{flex:1;min-width:0;font-weight:600}
+.qres .qt small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.qres .chev{width:20px;height:20px;flex:none;transition:transform .2s;color:var(--muted)}
+.qres[open] .chev{transform:rotate(90deg)}
+.qbody{padding:0 18px 18px;display:grid;gap:14px}
+.box{border-radius:14px;padding:12px 14px;background:var(--surface2);font-size:15px}
+.box h4{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:700}
+.box p{margin:0;white-space:pre-wrap}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mini div{font-size:12.5px;color:var(--muted)}
+.mini b{display:block;font-size:15px;color:var(--ink)}
+.mini .bar{height:6px;margin-top:4px}
+.pts{display:flex;flex-wrap:wrap;gap:6px}
+.pt{font-size:13.5px;padding:5px 10px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+.pt svg{width:14px;height:14px;flex:none}
+.pt.hit{background:var(--good-soft);color:var(--good)}
+.pt.miss{background:var(--bad-soft);color:var(--bad)}
+.tips{margin:0;padding-left:20px}
+.tips li{margin:4px 0}
+mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 2px;box-shadow:inset 0 -2px 0 var(--accent)}
+.model{background:var(--brand-soft)}
+.claudebox{background:var(--accent-soft)}
+.endbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dlg{position:fixed;inset:0;background:rgba(5,20,20,.45);display:grid;place-items:center;z-index:60;padding:18px}
+.dlg .card{max-width:440px;width:100%;padding:22px}
+.dlg h3{font-size:20px;margin-bottom:8px}
+.fb{margin-top:16px}
+footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
+
+@media (max-width:820px){
+  .hero,.stage{grid-template-columns:1fr}
+  .gold{grid-template-columns:1fr 1fr}
+  .rules{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .sum{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .sum .crits,.sum .stats{text-align:left;width:100%}
+}
+@media (max-width:480px){
+  .wrap{padding:14px 12px 56px}
+  .judge,.ans,.form{padding:16px}
+  .mini{grid-template-columns:1fr 1fr}
+  .bank .body{padding-left:16px}
+  .gold .num{font-size:18px}
+  .gold .g{padding:12px}
+  .recrow{gap:12px}
+  .ring,.ring svg{width:88px;height:88px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<div class="note hidden" id="inappWarn" style="margin-bottom:14px;font-size:15px"><b>Em đang mở trong Zalo hoặc Facebook nên micro sẽ không hoạt động.</b> Em bấm dấu ba chấm (…) ở góc trên bên phải, chọn “Mở bằng trình duyệt” (Chrome hoặc Safari) rồi luyện tiếp nhé.</div>
+<section id="home">
+  <div class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>Phòng phỏng vấn KHKT</span></div>
+  </div>
+  <div class="hero">
+    <div class="hero-l">
+      <span class="kicker">Khoa học xã hội và hành vi</span>
+      <h1>Luyện trả lời giám khảo cho đề tài <em>Đại sứ du lịch trẻ</em></h1>
+      <p class="lead">Giám khảo đọc từng câu hỏi, em trả lời như đang đứng trước gian trưng bày. Nộp bài xong, app chấm điểm và gợi ý cách trả lời thuyết phục hơn.</p>
+      <svg class="scene" viewBox="0 0 640 250" role="img" aria-label="Minh họa núi đá vôi và dòng sông Ninh Bình">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe7e4"/><stop offset="1" stop-color="#f4efe6"/></linearGradient>
+          <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa7a6"/><stop offset="1" stop-color="#0b4f55"/></linearGradient>
+        </defs>
+        <rect width="640" height="250" fill="url(#sky)"/>
+        <circle cx="500" cy="70" r="34" fill="#f6b8cb"/>
+        <path d="M0 165 C40 150 50 95 80 92 C105 90 110 140 140 138 C170 136 175 70 210 66 C240 63 245 130 270 128 C300 126 300 60 340 58 C380 56 380 135 410 130 C440 126 450 90 480 88 C515 86 520 140 560 136 C590 133 600 100 640 98 V250 H0Z" fill="#9cc7c1"/>
+        <path d="M0 185 C30 180 45 120 75 118 C100 116 105 175 135 172 C160 170 165 110 200 106 C230 103 232 168 262 166 C290 164 300 118 330 116 C362 114 368 172 400 168 C428 165 430 125 462 122 C495 120 500 172 535 170 C565 168 575 130 610 128 C625 127 635 140 640 145 V250 H0Z" fill="#3f8c8b"/>
+        <path d="M0 200 C25 198 35 150 60 150 C82 150 88 196 115 196 L640 196 V250 H0Z" fill="#1d6164"/>
+        <rect y="196" width="640" height="54" fill="url(#riv)"/>
+        <g stroke="#cfe7e4" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M60 214h60M200 226h90M380 212h70M500 230h80M130 240h50"/></g>
+        <g transform="translate(300 200)"><path d="M0 8 Q40 20 80 8 L72 16 Q40 24 8 16Z" fill="#6b3b22"/><path d="M38 8 L38 -14" stroke="#6b3b22" stroke-width="2"/><circle cx="38" cy="-18" r="4" fill="#d63f73"/></g>
+        <g transform="translate(560 214)" fill="#d63f73"><path d="M0 0 C-8 -10 -4 -20 0 -24 C4 -20 8 -10 0 0Z"/><path d="M0 0 C-14 -6 -16 -14 -14 -18 C-6 -14 -2 -8 0 0Z" opacity=".8"/><path d="M0 0 C14 -6 16 -14 14 -18 C6 -14 2 -8 0 0Z" opacity=".8"/></g>
+      </svg>
+      <div class="steps">
+        <div><b>Bước 1</b>Khai báo họ tên, lớp</div>
+        <div><b>Bước 2</b>Nghe giám khảo hỏi</div>
+        <div><b>Bước 3</b>Nói hoặc gõ câu trả lời</div>
+        <div><b>Bước 4</b>Nộp bài, xem điểm</div>
+      </div>
+    </div>
+    <form class="card form" id="startForm" novalidate>
+      <h2>Vào phòng phỏng vấn</h2>
+      <p class="muted" style="margin:0;font-size:15px">Thông tin chỉ lưu trên máy này để in vào kết quả.</p>
+      <label class="f" for="fName">Họ và tên</label>
+      <input class="input" id="fName" autocomplete="name" maxlength="60" placeholder="Ví dụ: Nguyễn Văn An">
+      <div class="err" id="eName" aria-live="polite"></div>
+      <label class="f" for="fClass">Lớp</label>
+      <input class="input" id="fClass" maxlength="20" placeholder="Ví dụ: 8A1">
+      <div class="err" id="eClass" aria-live="polite"></div>
+      <div class="olabel">Chế độ</div>
+      <div class="seg" role="group" aria-label="Chế độ">
+        <button type="button" data-mode="mock" aria-pressed="true">Phỏng vấn thử<small>Hỏi liền mạch, chấm cuối buổi</small></button>
+        <button type="button" data-mode="practice" aria-pressed="false">Luyện tập<small>Chấm và gợi ý sau từng câu</small></button>
+      </div>
+      <details class="opts" id="opts">
+        <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>Tùy chỉnh buổi phỏng vấn</summary>
+        <div class="olabel">Số câu hỏi</div>
+        <div class="chips" id="cCount"></div>
+        <div class="olabel">Thứ tự</div>
+        <div class="chips" id="cOrder"><button type="button" class="chip" data-v="random">Ngẫu nhiên</button><button type="button" class="chip" data-v="order">Theo nhóm câu hỏi</button></div>
+        <div class="olabel">Nhóm câu hỏi</div>
+        <div class="chips" id="cGroups"></div>
+        <div class="two">
+          <div><div class="olabel"><label for="sVoice">Giọng giám khảo</label></div>
+            <select class="input" id="sVoice"><option value="auto">Giọng nữ, tự chọn</option><option value="claude">Giọng nữ của Claude</option><option value="browser">Giọng nữ của trình duyệt</option><option value="off">Tắt, chỉ hiện chữ</option></select></div>
+          <div><div class="olabel"><label for="sRate">Tốc độ đọc</label></div>
+            <select class="input" id="sRate"><option value="0.85">Chậm</option><option value="1">Vừa</option><option value="1.15">Nhanh</option></select></div>
+        </div>
+        <div id="cvRow" class="hidden"><div class="olabel">Giọng Claude</div><div class="chips" id="cVoices"></div></div>
+        <div class="row" style="margin-top:12px"><button type="button" class="btn" id="bTestVoice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Nghe thử giọng giám khảo</button></div>
+        <div class="muted" id="voiceInfo" style="font-size:14px;margin-top:8px"></div>
+      </details>
+      <div class="capline" id="capline" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span id="capText">Đang kiểm tra micro và giọng đọc trên thiết bị…</span></div>
+      <button class="btn primary big startbtn" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Bắt đầu phỏng vấn</button>
+    </form>
+  </div>
+
+  <div class="section">
+    <h2>4 con số vàng cần nhớ</h2>
+    <div class="gold">
+      <div class="card g"><div class="num">24,19 → 41,38 s</div><div class="lab">Thời lượng nói tiếng Anh, +17,19 giây, 48/50 bạn tăng</div></div>
+      <div class="card g"><div class="num">5,39 → 8,33</div><div class="lab">Hiểu biết danh thắng (thang 10), +2,94 điểm</div></div>
+      <div class="card g"><div class="num">2,87 → 4,09</div><div class="lab">Mức độ sẵn sàng nói WTC (thang 5), +1,22</div></div>
+      <div class="card g"><div class="num">2,52 → 7,92</div><div class="lab">Số điểm đến giới thiệu được (trên 11), +5,40</div></div>
+    </div>
+    <ul class="rules">
+      <li><b>30–45 giây</b> cho mỗi câu trả lời: đủ ý, không lan man.</li>
+      <li><b>“Thưa thầy cô,”</b> rồi trả lời thẳng vào câu hỏi ngay câu đầu.</li>
+      <li><b>Dẫn số liệu</b> để chứng minh, nhưng không nói quá điều số liệu cho thấy.</li>
+      <li><b>Trung thực</b> về hạn chế và phần việc có AI, thầy cô hỗ trợ.</li>
+    </ul>
+  </div>
+
+  <div class="section hidden" id="histSec">
+    <h2>Các lần luyện trên máy này</h2>
+    <div class="card hist" id="hist"></div>
+  </div>
+
+  <div class="section">
+    <h2>Ngân hàng câu hỏi</h2>
+    <p class="muted" style="margin-top:-4px">Gồm câu hỏi trong kịch bản và các câu giám khảo hay hỏi thêm, kèm câu trả lời mẫu dựa trên hồ sơ đề tài.</p>
+    <div class="card bank" id="bank"></div>
+  </div>
+  <footer>Câu trả lời mẫu dựa trên báo cáo, kịch bản và phụ lục của đề tài. Điểm do máy chấm chỉ để luyện tập.</footer>
+</section>
+
+<!-- RUN -->
+<section id="run" class="hidden">
+  <div class="runbar">
+    <div class="prog"><div class="lab"><span id="pLab">Câu 1/8</span><span id="pMode" class="muted"></span></div><div class="bar"><i id="pBar" style="width:0"></i></div></div>
+    <button class="btn ghost" id="bExit" type="button">Thoát</button>
+  </div>
+  <div class="stage">
+    <div class="card judge" id="judge">
+      <div class="judge-head">
+        <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 13.2C6.4 9.6 7.4 4.2 12 4.2s5.6 5.4 4.4 9"/><circle cx="12" cy="9" r="3.3"/><path d="M4.5 20c.8-3.8 3.8-5.6 7.5-5.6s6.7 1.8 7.5 5.6"/></svg></div>
+        <div><div class="who">Cô giám khảo <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><div class="st" id="jState">Đang chuẩn bị câu hỏi</div></div>
+      </div>
+      <div class="qtext" id="qText" aria-live="polite"></div>
+      <div class="qmeta"><span class="tag g" id="qGroup"></span><span class="tag hidden" id="qNew">Câu hỏi thêm</span></div>
+      <div class="row" style="margin-top:16px"><button class="btn" id="bReplay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Nghe lại câu hỏi</button></div>
+      <div class="note hidden" id="voiceWarn" style="margin-top:12px">Máy này chưa có giọng đọc tiếng Việt nên cô giám khảo chưa nói được. Em đọc câu hỏi trên màn hình nhé. Trên máy tính, em mở link bằng Microsoft Edge để nghe giọng nữ.</div>
+    </div>
+    <div class="card ans" id="ansCard">
+      <div class="recrow">
+        <div class="ring" aria-hidden="true"><svg viewBox="0 0 104 104"><circle class="tr" cx="52" cy="52" r="44"/><circle class="pg" id="ringPg" cx="52" cy="52" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><div class="t"><div><span id="tSec">0</span><small>giây</small></div></div></div>
+        <div class="recinfo"><div class="s1" id="rS1">Sẵn sàng trả lời</div><div class="s2" id="rS2">Nên nói 30–45 giây. Bấm nút bên dưới rồi bắt đầu nói.</div></div>
+      </div>
+      <div class="actions" id="actIdle"><button class="btn accent big" id="bRec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Bắt đầu trả lời</button></div>
+      <div class="actions hidden" id="actRec"><button class="btn primary big" id="bStop" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Kết thúc câu trả lời</button></div>
+      <div class="partial" id="partial" aria-live="polite"></div>
+      <div>
+        <label class="f" for="ansText" style="margin-top:0">Câu trả lời của em <span class="muted" style="font-weight:400" id="ansHint">(tự điền khi em nói, có thể gõ hoặc sửa)</span></label>
+        <textarea class="input" id="ansText" placeholder="Lời em nói sẽ hiện ở đây. Em cũng có thể gõ, hoặc bấm micro trên bàn phím điện thoại để đọc."></textarea>
+      </div>
+      <div class="note hidden" id="recNote" role="status"></div>
+      <div class="row" style="justify-content:space-between">
+        <span class="row"><button class="btn ghost" id="bSkip" type="button">Bỏ qua câu này</button><button class="btn ghost" id="bClear" type="button">Xóa để nói lại</button></span>
+        <button class="btn" id="bDone" type="button">Kết thúc câu trả lời</button>
+      </div>
+      <div class="count hidden" id="countdown" aria-live="assertive"><div><b id="cNum">3</b><span>Chuẩn bị nói…</span></div></div>
+    </div>
+  </div>
+  <div id="practiceFb" class="fb"></div>
+</section>
+
+<!-- SUBMIT -->
+<section id="submit" class="hidden">
+  <h1 style="font-size:clamp(28px,4vw,38px);margin:6px 0 6px">Em đã trả lời xong</h1>
+  <p class="muted" id="subInfo" style="margin:0 0 14px"></p>
+  <div class="card sublist" id="subList"></div>
+  <div class="endbar"><button class="btn primary big" id="bSubmit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Nộp bài</button><button class="btn" id="bBackRun" type="button">Quay lại câu cuối</button></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="hidden">
+  <div class="top"><div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span>Kết quả phỏng vấn</span></div></div>
+  <div class="card sum" id="sumCard"></div>
+  <div class="endbar" id="resBtns">
+    <button class="btn primary" id="bRetryLow" type="button">Luyện lại các câu dưới 6 điểm</button>
+    <button class="btn" id="bNew" type="button">Phỏng vấn mới</button>
+    <button class="btn" id="bCopy" type="button">Sao chép kết quả</button>
+    <button class="btn accent hidden" id="bClaude" type="button">Nhờ Claude nhận xét sâu</button>
+  </div>
+  <div class="note hidden" id="claudeNote" role="status" style="margin-top:12px"></div>
+  <h2 style="font-size:22px;margin:28px 0 4px">Chi tiết từng câu</h2>
+  <p class="muted" style="margin:0">Bấm vào từng câu để xem điểm, lời khuyên và câu trả lời mẫu.</p>
+  <div id="qList"></div>
+</section>
+
+</div>
+<div id="dlgRoot"></div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+{
+const GROUPS={g1:"Lĩnh vực & liêm chính",g2:"Phương pháp & số liệu",g3:"Sản phẩm Bản đồ 3D",g4:"Đạo đức nghiên cứu",g5:"Ý nghĩa, hạn chế & phát triển"};
+const BANK=[
+{id:"c1",g:"g1",q:"Đề tài của các em có sản phẩm là Bản đồ 3D HTML, vậy tại sao lại đăng ký lĩnh vực Khoa học xã hội và hành vi chứ không phải Phần mềm hệ thống?",
+a:"Thưa thầy cô, trong đề tài này Bản đồ du lịch tương tác 3D chỉ là phương tiện truyền tải trực quan, không phải mục tiêu công nghệ cuối cùng. Câu hỏi khoa học cốt lõi của chúng em là sự thay đổi hành vi giao tiếp tiếng Anh, gồm thời lượng nói và mức độ sẵn sàng giao tiếp WTC, cùng hiểu biết về di sản địa phương của 50 học sinh lớp 8 trước và sau trải nghiệm. Vì đối tượng đo lường là con người, tâm lý ngại nói và hành vi giao tiếp, nên đề tài thuộc đúng lĩnh vực Khoa học xã hội và hành vi ạ.",
+p:[{t:"Bản đồ 3D chỉ là phương tiện, không phải mục tiêu",k:["phương tiện","công cụ hỗ trợ","không phải mục tiêu"]},
+{t:"Trọng tâm là thay đổi hành vi giao tiếp",k:["hành vi"]},
+{t:"Nhắc WTC / mức độ sẵn sàng giao tiếp",k:["wtc","sẵn sàng giao tiếp","sẵn sàng nói"]},
+{t:"Đối tượng đo lường là con người, tâm lý",k:["con người","tâm lý","học sinh"]},
+{t:"Nêu cỡ mẫu 50 học sinh lớp 8",k:["50","năm mươi"],s:1}]},
+
+{id:"c2",g:"g1",q:"Các em nhắc nhiều đến WTC. Vậy WTC là gì, và vì sao không chỉ lấy điểm bài kiểm tra nói tiếng Anh thông thường trên lớp?",
+a:"Thưa thầy cô, WTC là viết tắt của Willingness to Communicate, tức Mức độ sẵn sàng giao tiếp, do MacIntyre và cộng sự đề xuất năm 1998. Thực tế nhiều bạn lớp 8 làm bài ngữ pháp tốt nhưng vẫn không dám mở lời vì ngại và sợ sai. Nếu chỉ chấm điểm ngữ pháp thì không đo được rào cản tâm lý đó. Vì vậy chúng em đo đồng thời thời lượng nói thực chất trong 60 giây và 4 tiêu chí tự đánh giá WTC, để thấy cả hành vi quan sát được lẫn sự tự tin bên trong của học sinh ạ.",
+p:[{t:"Giải nghĩa Willingness to Communicate / sẵn sàng giao tiếp",k:["willingness","sẵn sàng giao tiếp"]},
+{t:"Nguồn: MacIntyre và cộng sự, 1998",k:["macintyre","mác in tai","1998"],s:1},
+{t:"Rào cản tâm lý: ngại, sợ sai",k:["ngại","sợ sai","sợ","rào cản","tâm lý"]},
+{t:"Điểm kiểm tra/ngữ pháp không đo được sự tự tin",k:["ngữ pháp","không đo được","bài kiểm tra"]},
+{t:"Kết hợp thời lượng nói 60 giây và phiếu WTC 4 tiêu chí",k:["60 giây","sáu mươi giây","4 tiêu chí","bốn tiêu chí","thời lượng nói"],s:1}]},
+
+{id:"c3",g:"g1",q:"Học sinh lớp 8 làm sao tự lập trình được cả bản đồ 3D này? Đóng góp thực chất của hai em là gì, và phần nào có sự hỗ trợ của giáo viên hoặc AI?",
+a:"Thưa thầy cô, nhóm chúng em tuân thủ nguyên tắc liêm chính khoa học và đã kê khai đầy đủ trong Phụ lục VI. Phần mã nguồn dựng mô hình 3D có sự định hướng của giáo viên hướng dẫn và hỗ trợ của AI; chúng em không nhận toàn bộ mã là tự viết từ đầu. Đóng góp thực chất của hai em là: đề xuất ý tưởng Đại sứ du lịch trẻ, chọn lọc 11 điểm đến và rà soát từng chi tiết cảnh quan 3D, biên tập lời thuyết minh phù hợp lớp 8, tổ chức khảo sát 50 bạn, độc lập bấm giờ, đối chiếu 100% phiếu gốc, tính thống kê và tự diễn giải kết quả ạ.",
+p:[{t:"Nhắc liêm chính khoa học / trung thực",k:["liêm chính","trung thực"]},
+{t:"Đã kê khai trong Phụ lục VI",k:["phụ lục vi","phụ lục 6","phụ lục sáu","kê khai","khai báo"],s:1},
+{t:"Thừa nhận mã 3D có hỗ trợ của giáo viên và AI",k:["ai","trí tuệ nhân tạo","gemini"]},
+{t:"Không nhận toàn bộ mã là tự viết",k:["không nhận","không tự viết","không phải tự viết"]},
+{t:"Nêu việc tự làm: chọn 11 điểm đến, thuyết minh",k:["11 điểm","mười một","thuyết minh","chọn lọc"]},
+{t:"Nêu việc tự làm: khảo sát, bấm giờ, đối chiếu phiếu",k:["bấm giờ","khảo sát","đối chiếu","phiếu gốc"]}],
+trap:[{k:["tự viết toàn bộ","tự lập trình toàn bộ","tự làm hết","không dùng ai","không có ai giúp","tự code hết"],m:"Câu trả lời ngụ ý tự làm toàn bộ mã: trái với Phụ lục VI. Hãy nói rõ phần nào có AI và thầy cô hỗ trợ."}]},
+
+{id:"c4",g:"g2",q:"Tại sao các em chọn thiết kế so sánh Trước – Sau trên cùng 50 học sinh mà không chia thành hai nhóm, một nhóm dùng 3D và một nhóm học bình thường?",
+a:"Thưa thầy cô, ở lứa tuổi lớp 8, năng lực tiếng Anh giữa các bạn chênh lệch khá lớn; nếu chia hai nhóm nhỏ thì khó bảo đảm hai nhóm có xuất phát điểm như nhau, đồng thời nhóm đối chứng sẽ bị thiệt thòi quyền tiếp cận học liệu. Khi đo Trước và Sau trên cùng một học sinh, mỗi em là mốc so sánh của chính mình, giúp loại trừ chênh lệch học lực cá nhân và cả 50 bạn đều được trải nghiệm công bằng. Chúng em cũng nêu rõ đây là hạn chế: chưa có nhóm đối chứng, và ở vòng mở rộng sẽ bổ sung nhóm học bằng tài liệu in ạ.",
+p:[{t:"Năng lực các em chênh lệch, khó chia nhóm tương đương",k:["chênh lệch","xuất phát điểm","tương đương"]},
+{t:"Công bằng: không để nhóm nào thiệt thòi",k:["công bằng","thiệt thòi","đều được"]},
+{t:"Mỗi em là mốc so sánh của chính mình",k:["chính mình","bản thân","cùng một học sinh"]},
+{t:"Thừa nhận hạn chế chưa có nhóm đối chứng",k:["đối chứng","hạn chế"]},
+{t:"Nêu 50 học sinh",k:["50","năm mươi"],s:1}]},
+
+{id:"c5",g:"g2",q:"Trong báo cáo các em dùng cụm từ so sánh ghép cặp. Vậy có phải các em ghép hai học sinh thành một cặp để nói chuyện với nhau không?",
+a:"Dạ không ạ. Mỗi học sinh vẫn thuyết minh độc lập một mình. Ghép cặp là thuật ngữ thống kê, nghĩa là ghép kết quả đo Trước và kết quả đo Sau của cùng một học sinh thành một cặp số liệu. Ví dụ bạn H01 có trung bình hai người đo trước là 20,5 giây và sau là 40,5 giây, ghép cặp tính đúng mức tiến bộ riêng là cộng 20 giây. Nhờ vậy kiểm định t ghép cặp chính xác hơn so với chỉ so sánh hai số trung bình rời rạc ạ.",
+p:[{t:"Trả lời thẳng: Không, mỗi em nói độc lập",k:["không","độc lập","một mình"]},
+{t:"Ghép cặp là thuật ngữ thống kê",k:["thống kê","thuật ngữ","paired"]},
+{t:"Ghép Trước và Sau của cùng một học sinh",k:["cùng một học sinh","trước và sau","của chính","cùng một em"]},
+{t:"Ví dụ cụ thể (H01: 20,5 → 40,5 giây)",k:["h01","20.5","40.5","ví dụ"],s:1},
+{t:"Nhắc kiểm định t ghép cặp",k:["kiểm định t","t ghép cặp","kiểm định"],s:1}]},
+
+{id:"c6",g:"g2",q:"Làm thế nào hai em đảm bảo việc bấm giờ thời lượng nói tiếng Anh là khách quan, không cố tình bấm dài hơn ở vòng Sau?",
+a:"Thưa thầy cô, chúng em áp dụng ba nguyên tắc. Thứ nhất, quy ước bấm giờ rõ ràng: chỉ tính giây có tiếng Anh rõ nghĩa, dừng khi im lặng trên 3 giây hoặc chuyển sang tiếng Việt. Thứ hai, hai người đo ngồi độc lập, không nhìn đồng hồ của nhau và ghi trực tiếp vào phiếu giấy. Thứ ba, độ lệch giữa hai người đo tối đa 2 giây; thực tế 100% số lượt đo trên 50 học sinh đều đạt chuẩn, chứng tỏ phép đo rất nhất quán ạ.",
+p:[{t:"Chỉ tính giây nói tiếng Anh rõ nghĩa",k:["rõ nghĩa","nhận biết được","chỉ tính"]},
+{t:"Dừng khi im lặng trên 3 giây",k:["3 giây","ba giây","im lặng"],s:1},
+{t:"Hai người đo độc lập",k:["hai người","2 người","độc lập"]},
+{t:"Độ lệch tối đa 2 giây",k:["2 giây","hai giây","độ lệch","lệch"],s:1},
+{t:"100% lượt đo đạt chuẩn",k:["100","một trăm phần trăm","tất cả"],s:1}]},
+
+{id:"c7",g:"g2",q:"Trong 50 học sinh, có 2 bạn không tăng thời lượng nói ở vòng Sau. Có phải công cụ của các em chưa hiệu quả với các bạn đó không?",
+a:"Thưa thầy cô, đúng là có 2 trên 50 bạn giảm nhẹ thời lượng nói ở vòng Sau, khoảng 0,5 và 1,5 giây, và chúng em giữ nguyên số liệu thật, không loại bỏ để làm đẹp kết quả. Điểm hiểu biết danh thắng và số điểm đến giới thiệu được của hai bạn vẫn tăng. Báo cáo của chúng em nêu rõ nguyên nhân cụ thể cần phỏng vấn sâu thêm nếu tiếp tục nghiên cứu. Điều này cho thấy hoạt động hiệu quả với đa số, 48 trên 50 bạn tăng, nhưng có bạn cần thêm thời gian luyện và sự động viên của giáo viên ạ.",
+p:[{t:"Thừa nhận đúng là 2/50 bạn giảm",k:["2 bạn","hai bạn","2 trên 50","giảm"]},
+{t:"Giữ nguyên số liệu thật, không loại bỏ",k:["giữ nguyên","không loại","trung thực","số liệu thật"]},
+{t:"Hiểu biết và số điểm đến của 2 bạn vẫn tăng",k:["vẫn tăng","hiểu biết","điểm đến"]},
+{t:"Nguyên nhân cần phỏng vấn sâu thêm",k:["phỏng vấn sâu","cần tìm hiểu","nguyên nhân"]},
+{t:"48/50 bạn tăng (96%)",k:["48","96"],s:1}],
+trap:[{k:["chắc chắn do","chắc chắn là do"],m:"Báo cáo chưa xác định nguyên nhân 2 bạn giảm; tránh khẳng định chắc chắn, nói là cần phỏng vấn sâu thêm."}]},
+
+{id:"c8",g:"g3",q:"Nếu học sinh được xem Bản thuyết minh mẫu trước, vậy ở vòng Sau có phải các em chỉ học thuộc lòng rồi đọc lại, chứ không phải tự nói được không?",
+a:"Thưa thầy cô, chúng em tách bạch hai giai đoạn ạ. Trong tuần trải nghiệm, Bản thuyết minh mẫu 11 điểm đến là giàn giáo ngôn ngữ giúp học sinh nắm cách dùng câu ngắn và hiểu thông tin di sản. Nhưng ở vòng Đánh giá Sau, học sinh không được cầm bản thuyết minh đọc, mà chỉ nhìn màn hình 3D cùng khung gợi ý 05 câu để tự diễn đạt bằng lời của mình. Việc các bạn tự ghép ý theo cảnh quan trước mắt cho thấy các bạn hiểu và vận dụng được, chứ không đọc vẹt ạ.",
+p:[{t:"Tách hai giai đoạn: luyện tập và đánh giá",k:["hai giai đoạn","tách","trải nghiệm"]},
+{t:"Thuyết minh mẫu là giàn giáo ngôn ngữ",k:["giàn giáo","hỗ trợ"]},
+{t:"Vòng Sau không cầm bản thuyết minh",k:["không cầm","không được cầm","không đọc"]},
+{t:"Chỉ dùng khung 05 câu để tự diễn đạt",k:["khung 5 câu","khung 05 câu","5 câu","năm câu","khung"]},
+{t:"Tự diễn đạt bằng lời của mình",k:["tự diễn đạt","lời của mình","tự nói","vận dụng"]}]},
+
+{id:"c9",g:"g3",q:"Tính năng nhấn vào từng từ gợi ý để nghe phát âm tiếng Anh có vai trò gì nổi bật trong đề tài này?",
+a:"Thưa thầy cô, một nguyên nhân lớn khiến học sinh lớp 8 ngại mở lời là sợ đọc sai từ khó rồi bị bạn cười, ví dụ những từ như cathedral hay mangroves. Khi mỗi thẻ từ gợi ý có nút loa phát âm, học sinh có thể bấm nghe lại bao nhiêu lần tùy thích trước khi nói. Điều đó giúp các bạn luyện trước từ khó và mạnh dạn cất lời hơn, đúng với mô hình WTC: bớt lo âu thì sẵn sàng nói hơn. Tính năng dùng giọng đọc sẵn có của trình duyệt nên vẫn chạy khi tắt mạng ạ.",
+p:[{t:"Học sinh sợ phát âm sai, bị cười",k:["sợ","phát âm sai","đọc sai","ngại"]},
+{t:"Ví dụ từ khó (cathedral, mangroves...)",k:["cathedral","mangrove","limestone","pagoda","ví dụ"]},
+{t:"Nghe lại nhiều lần trước khi nói",k:["nghe lại","nhiều lần","trước khi nói"]},
+{t:"Giúp tự tin, mạnh dạn hơn",k:["tự tin","mạnh dạn","sẵn sàng"]},
+{t:"Dùng giọng đọc của trình duyệt, chạy offline",k:["trình duyệt","giọng đọc","offline","tắt mạng","ngoại tuyến"]}]},
+
+{id:"c10",g:"g3",q:"Tại sao các em đóng gói bản đồ thành một tệp HTML chạy offline thay vì làm trang web trực tuyến hay ứng dụng điện thoại?",
+a:"Thưa thầy cô, lý do lớn nhất là tính thực tiễn và sự bình đẳng cho học sinh vùng xa. Nhiều lớp học ở nông thôn không có Wi-Fi ổn định, và học sinh THCS cũng không được khuyến khích mang điện thoại có 4G đến lớp. Đóng gói vào một tệp HTML chạy ngoại tuyến, đã kiểm thử khi tắt mạng, giúp giáo viên chỉ cần chép vào USB là mở được ngay trên máy tính lớp học, không tốn chi phí máy chủ và không lo mất mạng ạ.",
+p:[{t:"Bình đẳng cho học sinh vùng xa",k:["vùng xa","nông thôn","bình đẳng"]},
+{t:"Không phụ thuộc Wi-Fi, 4G",k:["wi fi","wifi","4g","mạng","internet"]},
+{t:"Một tệp HTML, đã kiểm thử tắt mạng",k:["một tệp","01 tệp","1 tệp","html","tắt mạng"]},
+{t:"Chép USB là dùng được",k:["usb"]},
+{t:"Không tốn chi phí máy chủ",k:["chi phí","máy chủ","miễn phí"]}]},
+
+{id:"c11",g:"g4",q:"Việc khảo sát 50 học sinh cùng trường có ảnh hưởng đến quyền riêng tư hay tâm lý học tập của các bạn không?",
+a:"Thưa thầy cô, ngay từ đầu chúng em đặt việc bảo vệ người tham gia lên hàng đầu theo Thông tư 84 và Công văn 7292 của Bộ GDĐT. Cả 50 bạn tham gia hoàn toàn tự nguyện, có chữ ký đồng thuận của cha mẹ ở Phiếu IVd, được thông báo rõ kết quả không dùng để chấm điểm hay xếp loại, và có quyền dừng hoặc rút lui bất cứ lúc nào. Toàn bộ dữ liệu chỉ lưu mã ẩn danh H01 đến H50, tách riêng với danh sách tên thật ạ.",
+p:[{t:"Căn cứ Thông tư 84, Công văn 7292",k:["thông tư 84","84","7292","công văn"],s:1},
+{t:"Tự nguyện tham gia",k:["tự nguyện"]},
+{t:"Phiếu đồng thuận IVd có chữ ký cha mẹ",k:["ivd","4d","đồng thuận","cha mẹ","phụ huynh"]},
+{t:"Không dùng để chấm điểm, xếp loại",k:["không chấm điểm","không dùng để chấm","xếp loại","không ảnh hưởng"]},
+{t:"Mã hóa ẩn danh H01–H50",k:["ẩn danh","h01","mã hóa"]}]},
+
+{id:"c12",g:"g4",q:"Tại sao nhóm không quay video hoặc ghi âm lượt nói của 50 bạn để làm minh chứng cho Ban Giám khảo?",
+a:"Thưa thầy cô, các bạn tham gia đều là học sinh lớp 8, chưa thành niên. Nếu quay phim hay ghi âm sẽ tạo thêm áp lực khiến các bạn càng ngại nói, làm sai lệch hành vi tự nhiên, đồng thời phát sinh rủi ro về dữ liệu hình ảnh và giọng nói cá nhân. Vì vậy, theo ý kiến chuyên môn độc lập ở Phiếu IVa, chúng em không ghi hình, không ghi âm, mà dùng phiếu bấm giờ gốc của hai người đo độc lập để đối chiếu, vừa bảo vệ quyền riêng tư vừa bảo đảm độ tin cậy ạ.",
+p:[{t:"Người tham gia chưa thành niên",k:["chưa thành niên","vị thành niên","lớp 8"]},
+{t:"Ghi hình gây áp lực, sai lệch hành vi tự nhiên",k:["áp lực","sai lệch","ngại nói","tự nhiên"]},
+{t:"Rủi ro dữ liệu cá nhân, quyền riêng tư",k:["riêng tư","rủi ro","dữ liệu cá nhân","hình ảnh"]},
+{t:"Theo ý kiến độc lập, Phiếu IVa",k:["iva","4a","ý kiến độc lập","chuyên môn độc lập"]},
+{t:"Thay bằng phiếu bấm giờ gốc của 2 người đo",k:["phiếu","hai người đo","2 người","bấm giờ"]}]},
+
+{id:"c13",g:"g5",q:"Các em nói đề tài giúp ích cho học sinh ở vùng xa. Vậy cụ thể học sinh vùng xa được hưởng lợi như thế nào?",
+a:"Thưa thầy cô, thực tế chỉ những bạn sống gần Tràng An, Hoa Lư hay Đền Trần mới dễ đi tham quan, còn nhiều bạn ở các xã xa trung tâm ít có dịp đến. Nhờ Bản đồ 3D chạy offline, các bạn vùng xa vẫn quan sát toàn cảnh đủ 11 điểm đến ngay tại lớp, hiểu giá trị lịch sử, thiên nhiên của quê hương và biết cách giới thiệu bằng tiếng Anh theo khung 05 câu. Khi gặp du khách nước ngoài, các bạn có thể tự tin trở thành Đại sứ du lịch trẻ của Ninh Bình ạ.",
+p:[{t:"Học sinh vùng xa ít có dịp tham quan",k:["ít có dịp","xa trung tâm","vùng xa","tham quan"]},
+{t:"Xem đủ 11 điểm đến ngay tại lớp",k:["11","mười một","tại lớp"]},
+{t:"Chạy offline, không cần mạng",k:["offline","ngoại tuyến","tắt mạng","không cần mạng"]},
+{t:"Biết giới thiệu bằng tiếng Anh",k:["tiếng anh","giới thiệu"]},
+{t:"Tự tin làm Đại sứ du lịch trẻ",k:["đại sứ","tự tin","du khách"]}]},
+
+{id:"c14",g:"g5",q:"Nếu Ban Giám khảo nhận xét rằng mức tăng 17 giây thời lượng nói chỉ là hiệu ứng mới lạ nhất thời khi các bạn lần đầu thấy 3D, nhóm em trả lời sao?",
+a:"Thưa thầy cô, đó là một nhận xét xác đáng và nhóm em cũng đã nêu yếu tố này trong phần hạn chế của báo cáo ạ. Tuy nhiên, ngoài thời lượng nói tăng 17,19 giây, điểm hiểu biết danh thắng tăng 2,94 trên 10 điểm và số điểm đến giới thiệu được tăng từ 2,52 lên 7,92 trên 11. Đây là tiến bộ về kiến thức và vốn từ, không chỉ là hứng thú nhất thời. Giai đoạn tiếp theo, chúng em sẽ đo lặp lại sau 3 tháng để kiểm chứng độ bền vững ạ.",
+p:[{t:"Ghi nhận nhận xét xác đáng, cầu thị",k:["xác đáng","cảm ơn","đúng là","ghi nhận"]},
+{t:"Đã nêu trong phần hạn chế",k:["hạn chế"]},
+{t:"Số liệu nói: +17,19 giây",k:["17.19","17"],s:1},
+{t:"Hiểu biết +2,94 điểm hoặc điểm đến 2,52 → 7,92",k:["2.94","7.92","2.52","8.33"],s:1},
+{t:"Sẽ đo lặp lại sau 3 tháng",k:["3 tháng","ba tháng","đo lặp lại","đo lại","bền vững"]}],
+trap:[{k:["không phải hiệu ứng mới lạ","hoàn toàn không"],m:"Đừng phủ nhận thẳng; hãy thừa nhận khả năng đó rồi đưa thêm bằng chứng."}]},
+
+{id:"c15",g:"g5",q:"Sau cuộc thi này, nhóm em có kế hoạch nâng cấp Bản đồ 3D và nhân rộng mô hình như thế nào?",
+a:"Thưa thầy cô, chúng em có hai hướng. Về công cụ, chúng em sẽ tích hợp ảnh chụp thực tế độ phân giải cao hoặc ảnh 360 độ do học sinh tự chụp, nhúng tệp âm thanh đọc mẫu offline, và mở rộng thêm di tích, làng nghề của Ninh Bình. Về giáo dục, chúng em đề xuất đưa học liệu vào các tiết Hoạt động trải nghiệm, Giáo dục địa phương và thành lập Câu lạc bộ Đại sứ du lịch trẻ để học sinh trong trường và các trường vùng xa cùng sử dụng miễn phí ạ.",
+p:[{t:"Ảnh thực tế độ phân giải cao / 360 độ",k:["ảnh","360","độ phân giải"]},
+{t:"Mở rộng thêm di tích, làng nghề",k:["làng nghề","mở rộng","thêm"]},
+{t:"Âm thanh đọc mẫu offline",k:["âm thanh","mp3","đọc mẫu"]},
+{t:"Đưa vào tiết học: Giáo dục địa phương, trải nghiệm",k:["giáo dục địa phương","hoạt động trải nghiệm","tiết"]},
+{t:"Câu lạc bộ Đại sứ du lịch trẻ, trường vùng xa",k:["câu lạc bộ","clb","nhân rộng","vùng xa"]}]},
+
+{id:"c16",g:"g3",q:"Tại sao trên Poster các em dùng ảnh dựng 3D, còn trong mục Thuyết minh trên bản đồ lại có ảnh chụp thực tế? Như vậy có mâu thuẫn, có vướng quy định bản quyền hay ẩn danh không?",
+a:"Thưa thầy cô, hai cách chọn ảnh không mâu thuẫn mà bổ trợ nhau ạ. Trên Poster, nhiệm vụ chính là minh chứng công cụ nghiên cứu, nên chúng em dùng 11 góc minh họa 3D trích xuất từ chính bản đồ để Ban Giám khảo thấy ngay không gian học sinh trải nghiệm. Trong mục Thuyết minh, ảnh thực địa là tư liệu đối chiếu để học sinh nhận ra diện mạo thật của công trình. Các ảnh này là phong cảnh, kiến trúc, không có khuôn mặt nhận diện và đã ghi rõ nguồn tại từng trạm. Giai đoạn tới, nhóm dự định tự chụp ảnh thực tế để chủ động bản quyền ạ.",
+p:[{t:"Không mâu thuẫn, bổ trợ nhau",k:["không mâu thuẫn","bổ trợ"]},
+{t:"Poster: minh chứng công cụ nghiên cứu (ảnh 3D)",k:["minh chứng","công cụ nghiên cứu","trích xuất"]},
+{t:"Ảnh thực tế là tư liệu đối chiếu",k:["đối chiếu","diện mạo thật","thực địa"]},
+{t:"Không có khuôn mặt, đã ghi nguồn",k:["khuôn mặt","ghi nguồn","ghi rõ nguồn","nguồn"]},
+{t:"Sẽ tự chụp để chủ động bản quyền",k:["tự chụp","bản quyền"]}]},
+
+/* ===== Câu hỏi mới ===== */
+{id:"n1",g:"g1",n:1,q:"Cô hỏi thẳng: đề tài này do các em tự làm, hay do AI làm, hay do giáo viên của các em làm?",
+a:"Thưa cô, đề tài do chúng em thực hiện, có sự hướng dẫn của thầy cô và có dùng AI hỗ trợ, tất cả đã kê khai công khai trong Phụ lục VI. AI, cụ thể là Gemini và ChatGPT, hỗ trợ viết mã HTML 3D theo mô tả của nhóm, rà soát ngữ pháp và kiểm tra công thức thống kê. Thầy hướng dẫn phương pháp và duyệt từ vựng, đáp án. Còn những việc cốt lõi chúng em tự làm: chọn 11 điểm đến, soạn thuyết minh và đề trắc nghiệm, bấm giờ 50 bạn, nhập liệu, đối chiếu 100% phiếu gốc và tự viết kết luận ạ.",
+p:[{t:"Trả lời thẳng: nhóm thực hiện, có hướng dẫn và AI hỗ trợ",k:["chúng em thực hiện","chúng em làm","nhóm em","hỗ trợ"]},
+{t:"Đã kê khai công khai trong Phụ lục VI",k:["phụ lục vi","phụ lục 6","phụ lục sáu","kê khai","khai báo"],s:1},
+{t:"Nêu công cụ AI (Gemini, ChatGPT) và việc AI làm",k:["gemini","chatgpt","chat gpt","mã","code","html"]},
+{t:"Vai trò giáo viên: hướng dẫn, duyệt",k:["hướng dẫn","duyệt","giáo viên"]},
+{t:"Việc tự làm: bấm giờ, nhập liệu, đối chiếu phiếu",k:["bấm giờ","nhập liệu","đối chiếu","phiếu gốc","khảo sát"]},
+{t:"Tự viết kết luận, AI không thay thế",k:["kết luận","không thay thế","tự diễn giải","tự viết"]}],
+trap:[{k:["tự làm hết","tự làm toàn bộ","không dùng ai","không dùng trí tuệ nhân tạo","100% tự làm","hoàn toàn tự làm"],m:"Phụ lục VI ghi rõ có AI hỗ trợ mã và rà soát. Nói tự làm hết là sai sự thật và rất dễ bị giám khảo bắt lỗi."},{k:["do thầy làm","thầy làm hết","cô làm hết"],m:"Đừng đẩy toàn bộ cho giáo viên: hãy nêu rõ phần việc chính các em tự làm."}]},
+
+{id:"n2",g:"g1",n:1,q:"Các em dùng AI vào những việc cụ thể nào? Làm sao các em chắc AI không bịa ra số liệu cho các em?",
+a:"Thưa thầy cô, chúng em dùng Gemini để hỗ trợ viết mã HTML 3D theo mô tả của nhóm, rà soát ngữ pháp bản thuyết minh và kiểm tra lại công thức trung bình, độ lệch chuẩn, kiểm định t; dùng ChatGPT để rà soát chéo tính nhất quán giữa các hồ sơ. AI không thu thập số liệu và không viết kết luận. Mọi số liệu đều từ 50 cặp phiếu giấy gốc, hai bạn nhập liệu và đối chiếu chéo 100% với tệp Excel. Chúng em cũng không đưa họ tên hay thông tin cá nhân nào vào AI ạ.",
+p:[{t:"Gemini: hỗ trợ mã HTML/3D",k:["gemini","mã","html","3d"]},
+{t:"Rà soát ngữ pháp, kiểm tra công thức thống kê",k:["ngữ pháp","công thức","thống kê"]},
+{t:"ChatGPT: rà soát chéo hồ sơ",k:["chatgpt","chat gpt","rà soát chéo","nhất quán"]},
+{t:"AI không thu thập số liệu, không viết kết luận",k:["không thu thập","không viết kết luận","không thay thế","không tạo số liệu"]},
+{t:"Số liệu đối chiếu 100% với 50 cặp phiếu gốc",k:["phiếu gốc","đối chiếu","excel","50 cặp"],s:1},
+{t:"Không đưa thông tin cá nhân vào AI",k:["không đưa","thông tin cá nhân","họ tên","ẩn danh"]}]},
+
+{id:"n3",g:"g1",n:1,q:"Hai em phân công công việc như thế nào? Mỗi em đã làm cụ thể những phần nào?",
+a:"Thưa thầy cô, bạn trưởng nhóm phụ trách kỹ thuật bản đồ 3D và kiểm thử tắt mạng, là người bấm giờ thứ nhất, nhập liệu và tính thống kê trên Excel. Bạn thứ hai biên soạn nội dung song ngữ và thẻ từ của 11 trạm, soạn Bản thuyết minh mẫu, khung 05 câu, đề trắc nghiệm 10 câu và phiếu WTC, là người bấm giờ thứ hai và chấm bài. Hai bạn cùng đối chiếu chéo 100% phiếu gốc và cùng viết báo cáo, có thầy hướng dẫn giám sát ạ.",
+p:[{t:"Bạn trưởng nhóm: kỹ thuật 3D, kiểm thử",k:["kỹ thuật","kiểm thử","3d","bản đồ"]},
+{t:"Bạn trưởng nhóm: nhập liệu, thống kê",k:["nhập liệu","thống kê","excel"]},
+{t:"Bạn thứ hai: nội dung song ngữ, thuyết minh, thẻ từ",k:["thuyết minh","song ngữ","thẻ từ","nội dung"]},
+{t:"Bạn thứ hai: đề trắc nghiệm 10 câu, phiếu WTC",k:["trắc nghiệm","wtc","phiếu"]},
+{t:"Hai người bấm giờ độc lập",k:["bấm giờ","người đo"]},
+{t:"Cùng đối chiếu chéo, cùng viết báo cáo",k:["đối chiếu","cùng","báo cáo"]}]},
+
+{id:"n4",g:"g3",n:1,q:"Ninh Bình có rất nhiều địa danh. Vì sao các em chọn đúng 11 điểm đến này?",
+a:"Thưa thầy cô, 11 điểm đến là các di tích lịch sử và danh lam thắng cảnh tiêu biểu của tỉnh, sắp theo hành trình thuận chiều địa lý từ Vườn quốc gia Xuân Thủy đến Nhà thờ đá Phát Diệm. Danh sách có đủ các loại: thiên nhiên như Xuân Thủy, Tràng An; di tích lịch sử như Cố đô Hoa Lư, Đền Trần; di tích cách mạng như Nhà lưu niệm cố Tổng Bí thư Trường Chinh; tín ngưỡng, kiến trúc tôn giáo như Phủ Dầy, Chùa Keo, Phát Diệm; và lễ hội, làng nghề như Đọi Tam. Nội dung bám sát Chương trình 2018 và Giáo dục địa phương ạ.",
+p:[{t:"Tiêu biểu của tỉnh Ninh Bình",k:["tiêu biểu"]},
+{t:"Theo hành trình thuận chiều địa lý",k:["hành trình","thuận chiều","địa lý","lộ trình"]},
+{t:"Nêu điểm đầu/cuối (Xuân Thủy, Phát Diệm)",k:["xuân thủy","phát diệm"]},
+{t:"Đa dạng loại hình: thiên nhiên, lịch sử, cách mạng, lễ hội",k:["đa dạng","thiên nhiên","cách mạng","lễ hội","làng nghề"]},
+{t:"Gọi tên vài điểm khác (Tràng An, Hoa Lư, Đền Trần...)",k:["tràng an","hoa lư","đền trần","phủ dầy","chùa keo","tam chúc","trường chinh"]},
+{t:"Bám Chương trình 2018, Giáo dục địa phương",k:["giáo dục địa phương","2018","chương trình"]}]},
+
+{id:"n5",g:"g2",n:1,q:"Phiếu đo WTC của các em gồm những câu nào và được xây dựng dựa trên cơ sở nào?",
+a:"Thưa thầy cô, phiếu WTC có 4 nhận định, học sinh tự chọn từ 1 là rất không đồng ý đến 5 là rất đồng ý: sẵn sàng giới thiệu danh thắng Ninh Bình bằng tiếng Anh khi có dịp; tự tin hơn khi có từ gợi ý và khung câu; thoải mái nói tiếng Anh trước bạn bè về quê hương; và mong muốn đóng vai Đại sứ du lịch trẻ. Phiếu dựa trên mô hình WTC của MacIntyre và cộng sự năm 1998, được thầy hướng dẫn duyệt và người cho ý kiến độc lập xem xét trước khi dùng. Điểm WTC là trung bình 4 mục ạ.",
+p:[{t:"4 nhận định, thang Likert 1–5",k:["4","bốn","likert","1 đến 5","thang 5"],s:1},
+{t:"Nêu được ít nhất một nhận định cụ thể",k:["sẵn sàng giới thiệu","tự tin hơn","thoải mái","đóng vai"]},
+{t:"Dựa trên MacIntyre và cộng sự 1998",k:["macintyre","1998"],s:1},
+{t:"Được duyệt, xem xét độc lập trước khi dùng",k:["duyệt","độc lập","xem xét"]},
+{t:"Điểm là trung bình 4 mục",k:["trung bình"]}]},
+
+{id:"n6",g:"g2",n:1,q:"Các em ghi kiểm định t ghép cặp với p nhỏ hơn 0,001. Em giải thích giúp cô: p nhỏ hơn 0,001 nghĩa là gì?",
+a:"Thưa thầy cô, kiểm định t ghép cặp so sánh kết quả Trước và Sau của cùng một học sinh, dựa trên hiệu số Sau trừ Trước của 50 bạn. p nhỏ hơn 0,001 nghĩa là nếu thực tế không có thay đổi nào, thì khả năng có mức chênh lệch lớn như vậy chỉ do ngẫu nhiên là dưới 0,1 phần trăm. Ví dụ thời lượng nói có t bằng 21,19. Tuy vậy, p nhỏ chỉ cho biết sự thay đổi là có thật trong mẫu, không chứng minh riêng Bản đồ 3D tạo ra thay đổi, vì thiết kế của chúng em chưa có nhóm đối chứng ạ.",
+p:[{t:"So sánh Trước – Sau của cùng một học sinh",k:["cùng một học sinh","trước và sau","ghép cặp","hiệu số"]},
+{t:"p < 0,001: khả năng do ngẫu nhiên dưới 0,1%",k:["ngẫu nhiên","0.1 phần trăm","0.001","một phần nghìn"],s:1},
+{t:"Chênh lệch có ý nghĩa thống kê",k:["ý nghĩa thống kê","có thật","rõ rệt"]},
+{t:"Nêu một giá trị t (21,19; 25,35; 27,35; 26,73)",k:["21.19","25.35","27.35","26.73"],s:1},
+{t:"Thận trọng: không chứng minh riêng hiệu quả 3D",k:["đối chứng","không chứng minh","thận trọng","không quy riêng"]}],
+trap:[{k:["chứng minh bản đồ 3d","chứng minh hoàn toàn","chắc chắn 100"],m:"p nhỏ không chứng minh riêng Bản đồ 3D có hiệu quả (thiết kế không đối chứng). Tránh nói quá."}]},
+
+{id:"n7",g:"g2",n:1,q:"Vì sao cỡ mẫu là 50 học sinh? Các bạn đều là tình nguyện viên, vậy mẫu có bị thiên lệch không?",
+a:"Thưa thầy cô, 50 học sinh là các bạn tình nguyện của hai lớp 8A1 và 8A2, mỗi lớp 25 bạn, có phiếu đồng thuận IVd và không gồm hai tác giả. Chúng em thừa nhận mẫu tình nguyện có thể gồm những bạn hứng thú hơn, nên chỉ diễn giải kết quả trong phạm vi mẫu này, không khái quát cho mọi học sinh. Để kiểm tra độ ổn định, chúng em tách riêng hai lớp và thấy mức tăng rất sát nhau, ví dụ thời lượng nói tăng 16,44 giây ở 8A1 và 17,94 giây ở 8A2. Vòng mở rộng sẽ tăng cỡ mẫu và có nhóm đối chứng ạ.",
+p:[{t:"Hai lớp 8A1, 8A2, mỗi lớp 25 bạn",k:["8a1","8a2","25"],s:1},
+{t:"Tình nguyện, có đồng thuận, không gồm tác giả",k:["tình nguyện","đồng thuận","không gồm"]},
+{t:"Thừa nhận khả năng thiên lệch",k:["thiên lệch","hứng thú hơn","thừa nhận","hạn chế"]},
+{t:"Chỉ diễn giải trong phạm vi mẫu",k:["phạm vi","không khái quát","trong mẫu"]},
+{t:"So sánh hai lớp cho kết quả sát nhau",k:["hai lớp","sát nhau","16.44","17.94","đồng đều"]},
+{t:"Hướng: tăng cỡ mẫu, nhóm đối chứng",k:["mở rộng","đối chứng","tăng cỡ mẫu"]}]},
+
+{id:"n8",g:"g2",n:1,q:"Học sinh làm bài kiểm tra hai lần. Có phải điểm vòng Sau tăng chỉ vì các bạn đã quen đề, quen cách làm?",
+a:"Thưa thầy cô, đó là một yếu tố chúng em cần thận trọng. Ở vòng Sau, chúng em dùng bộ công cụ tương đương chứ không đưa lại đáp án, và khi nói học sinh không được cầm bản thuyết minh. Mức tăng còn thể hiện ở nhiều chỉ số cùng lúc: số điểm đến tự giới thiệu được tăng từ 2,52 lên 7,92 trên 11, khó có được chỉ nhờ quen đề. Tuy nhiên, vì thiết kế một nhóm không đối chứng, chúng em không loại trừ hoàn toàn được hiệu ứng này; vòng sau sẽ có nhóm đối chứng và đo lại sau 3 tháng ạ.",
+p:[{t:"Thừa nhận đây là yếu tố cần thận trọng",k:["thận trọng","thừa nhận","có thể","đúng là"]},
+{t:"Dùng công cụ tương đương ở vòng Sau",k:["tương đương"]},
+{t:"Không cầm bản thuyết minh khi nói",k:["không cầm","không được cầm","tự diễn đạt","bản thuyết minh"]},
+{t:"Dẫn số điểm đến 2,52 → 7,92",k:["2.52","7.92"],s:1},
+{t:"Chưa loại trừ được do không có nhóm đối chứng",k:["đối chứng","không loại trừ","một nhóm"]},
+{t:"Hướng: đo lại sau 3 tháng",k:["3 tháng","ba tháng","đo lại","duy trì"]}],
+trap:[{k:["không hề quen","hoàn toàn không ảnh hưởng"],m:"Đừng phủ nhận tuyệt đối hiệu ứng quen đề: báo cáo dùng thiết kế không đối chứng."}]},
+
+{id:"n9",g:"g2",n:1,q:"Vì sao các em giới hạn lượt nói trong 60 giây? Đo bằng số giây thì có phản ánh đúng khả năng nói tiếng Anh không?",
+a:"Thưa thầy cô, lượt nói tối đa 60 giây là khung cố định, như nhau ở cả hai vòng, để so sánh công bằng và phù hợp thời gian hoạt động của mỗi em. Chúng em chỉ tính giây có tiếng Anh rõ nghĩa, do hai người đo độc lập. Chúng em cũng nói rõ trong báo cáo: thời lượng nói chỉ là một chỉ báo thực hành giao tiếp, chưa đại diện toàn bộ năng lực nói, vì chưa chấm phát âm và ngữ pháp. Hướng tới, nhóm sẽ bổ sung phiếu chấm phát âm, độ trôi chảy và từ vựng bởi hai giáo viên Tiếng Anh độc lập ạ.",
+p:[{t:"Khung cố định, như nhau ở hai vòng",k:["cố định","như nhau","hai vòng","công bằng"]},
+{t:"Chỉ tính giây tiếng Anh rõ nghĩa",k:["rõ nghĩa","chỉ tính"]},
+{t:"Thời lượng là một chỉ báo, chưa phải toàn bộ năng lực",k:["chỉ báo","chưa đại diện","toàn bộ năng lực"]},
+{t:"Chưa chấm phát âm, ngữ pháp",k:["phát âm","ngữ pháp"]},
+{t:"Hướng: 2 giáo viên Tiếng Anh chấm độc lập",k:["giáo viên tiếng anh","hai giáo viên","2 giáo viên","phiếu chấm"]}]},
+
+{id:"n10",g:"g2",n:1,q:"Điểm WTC là do học sinh tự đánh giá. Làm sao các em tin được các bạn không chấm cao để làm vui lòng nhóm?",
+a:"Thưa thầy cô, đúng là WTC là chỉ số tự báo cáo nên có thể chịu ảnh hưởng tâm lý muốn trả lời cho đẹp, chúng em ghi rõ điều này khi diễn giải. Để hạn chế, phiếu được mã hóa ẩn danh, các bạn được thông báo kết quả không ảnh hưởng điểm số. Quan trọng hơn, chúng em đối chiếu với chỉ số hành vi quan sát được: thời lượng nói do hai người đo độc lập cũng tăng từ 24,19 lên 41,38 giây, cùng chiều với WTC tăng từ 2,87 lên 4,09. Hai loại bằng chứng khớp nhau nên kết quả đáng tin hơn ạ.",
+p:[{t:"Thừa nhận là chỉ số tự báo cáo",k:["tự báo cáo","tự đánh giá","đúng là"]},
+{t:"Ẩn danh, không ảnh hưởng điểm số",k:["ẩn danh","mã hóa","không ảnh hưởng","không chấm điểm"]},
+{t:"Đối chiếu với hành vi quan sát được (thời lượng nói)",k:["hành vi","quan sát","thời lượng nói","người đo"]},
+{t:"Dẫn số WTC 2,87 → 4,09",k:["2.87","4.09"],s:1},
+{t:"Dẫn số thời lượng 24,19 → 41,38 giây",k:["24.19","41.38"],s:1}]},
+
+{id:"n11",g:"g4",n:1,q:"Làm sao cô tin được các em không sửa số liệu cho đẹp?",
+a:"Thưa thầy cô, chúng em giữ quy tắc không sửa số. Mỗi lượt nói có hai phiếu giấy của hai người đo độc lập. Hai bạn nhập liệu độc lập rồi đối chiếu chéo 100% 50 cặp phiếu gốc với tệp Excel; tệp dữ liệu được khóa ngày 16/11/2026. Chúng em giữ nguyên cả 2 bạn giảm thời lượng nói, không loại bỏ. Toàn bộ phiếu gốc, nhật ký nghiên cứu có thầy hướng dẫn giám sát đều lưu tại trường, sẵn sàng xuất trình khi Ban Giám khảo yêu cầu ạ.",
+p:[{t:"Phiếu giấy gốc của hai người đo",k:["phiếu giấy","phiếu gốc","hai người đo","2 người"]},
+{t:"Nhập liệu độc lập, đối chiếu chéo 100%",k:["đối chiếu chéo","100","nhập liệu độc lập","đối chiếu"],s:1},
+{t:"Tệp dữ liệu khóa ngày 16/11/2026",k:["khóa","16 11","16/11"],s:1},
+{t:"Giữ nguyên 2 bạn giảm, không loại bỏ",k:["giữ nguyên","không loại","2 bạn","hai bạn"]},
+{t:"Lưu minh chứng, sẵn sàng xuất trình",k:["lưu","xuất trình","nhật ký","minh chứng"]}]},
+
+{id:"n12",g:"g5",n:1,q:"Làm sản phẩm này tốn bao nhiêu chi phí? Một trường khác muốn dùng thì cần những gì?",
+a:"Thưa thầy cô, nhóm không phải trả chi phí cho bất kỳ dịch vụ hỗ trợ nào, điều này đã kê khai trong nhật ký nghiên cứu. Bản đồ dùng thư viện mã nguồn mở Three.js, tài nguyên CC0 và giọng đọc sẵn có của trình duyệt. Trường khác chỉ cần một máy tính có trình duyệt: chép tệp HTML qua USB là mở được, không cần Internet, không tốn tiền máy chủ. Giáo viên có thể dùng ngay trong tiết Tiếng Anh, Giáo dục địa phương hoặc câu lạc bộ ạ.",
+p:[{t:"Không phải trả phí dịch vụ hỗ trợ",k:["không phải trả","không tốn","miễn phí","không mất"]},
+{t:"Mã nguồn mở Three.js, tài nguyên CC0",k:["mã nguồn mở","three","cc0"]},
+{t:"Chỉ cần máy tính có trình duyệt",k:["máy tính","trình duyệt"]},
+{t:"Chép USB, không cần Internet",k:["usb","không cần internet","offline","ngoại tuyến","không cần mạng"]},
+{t:"Dùng ngay trong tiết học, câu lạc bộ",k:["tiết","câu lạc bộ","giáo dục địa phương"]}],
+trap:[{k:["triệu đồng","nghìn đồng","trăm nghìn"],m:"Hồ sơ không ghi số tiền cụ thể; đừng nêu con số chi phí không có trong hồ sơ."}]},
+
+{id:"n13",g:"g3",n:1,q:"Học sinh có thể xem Google Earth hoặc video trên YouTube. Bản đồ của các em khác gì và hay hơn ở điểm nào?",
+a:"Thưa thầy cô, điểm khác đầu tiên là bản đồ của chúng em chạy ngoại tuyến trong một tệp HTML, không cần Internet hay 4G, phù hợp lớp học vùng xa. Thứ hai, nó được thiết kế cho nhiệm vụ nói: mỗi trạm có thẻ từ gợi ý kèm nút nghe phát âm, Bản thuyết minh mẫu song ngữ và khung dẫn nói 05 câu. Thứ ba, 11 trạm đi theo một hành trình, gắn với Giáo dục địa phương Ninh Bình. Tức là bản đồ không chỉ để xem, mà để học sinh luyện nói và giới thiệu quê hương ạ.",
+p:[{t:"Chạy ngoại tuyến, không cần Internet",k:["ngoại tuyến","offline","không cần internet","không cần mạng","tắt mạng"]},
+{t:"Thẻ từ gợi ý, nút nghe phát âm",k:["thẻ từ","phát âm","nút loa","từ gợi ý"]},
+{t:"Thuyết minh mẫu song ngữ",k:["thuyết minh","song ngữ"]},
+{t:"Khung dẫn nói 05 câu",k:["khung","5 câu","05 câu","năm câu"]},
+{t:"Không chỉ để xem mà để luyện nói",k:["luyện nói","không chỉ","nhiệm vụ nói"]}]},
+
+{id:"n14",g:"g3",n:1,q:"Bản đồ các em trưng bày hôm nay có giống hệt bản mà 50 bạn đã dùng khi thực nghiệm không?",
+a:"Thưa thầy cô, chúng em có hai phiên bản và đã kê khai rõ trong Phụ lục VI. Bản khóa thu dữ liệu ngày 15/10/2026 được dùng cố định trong suốt giai đoạn trải nghiệm và đo 50 học sinh. Bản trình diễn hôm nay giữ nguyên nội dung học thuật của 11 trạm, chỉ nâng cấp độ sắc nét hình khối 3D như mái ngói, chi tiết trạm 2 và góc nhìn cao ở Tràng An để phục vụ trưng bày. Việc này không làm thay đổi bất kỳ dữ liệu thực nghiệm nào đã thu ạ.",
+p:[{t:"Trả lời thẳng: có hai phiên bản",k:["hai phiên bản","2 phiên bản","phiên bản"]},
+{t:"Bản khóa 15/10/2026 dùng khi đo",k:["bản khóa","15 10","15/10"],s:1},
+{t:"Bản trình diễn giữ nguyên nội dung học thuật",k:["giữ nguyên","nội dung học thuật","11 trạm"]},
+{t:"Chỉ nâng cấp độ sắc nét hình 3D",k:["sắc nét","nâng cấp","mái ngói","hình khối"]},
+{t:"Không thay đổi dữ liệu thực nghiệm",k:["không thay đổi","không làm thay đổi","không ảnh hưởng"]},
+{t:"Đã kê khai trong Phụ lục VI",k:["phụ lục vi","phụ lục 6","kê khai"]}]},
+
+{id:"n15",g:"g3",n:1,en:1,q:"Bây giờ em hãy đóng vai Đại sứ du lịch trẻ, giới thiệu ngắn bằng tiếng Anh một điểm đến bất kỳ trong 11 điểm, theo khung 5 câu nhé.",
+a:"This is the Trang An Landscape Complex. It is in Tay Hoa Lu Ward, Ninh Binh Province. It is famous for its clear rivers, caves and tall limestone mountains. You can see two stone bridges and many boats by the bank. I love it because it is quiet and beautiful. Welcome to Ninh Binh!",
+p:[{t:"Câu 1: This is …",k:["this is"]},
+{t:"Câu 2: It is in … Ninh Binh",k:["it is in","it s in","its in"]},
+{t:"Câu 3: It is famous for …",k:["famous for"]},
+{t:"Câu 4: You can see / visit …",k:["you can see","you can visit"]},
+{t:"Câu 5: I love it because …",k:["i love it because","i love","because"]},
+{t:"Gọi đúng tên một điểm đến",k:["trang an","hoa lu","phat diem","xuan thuy","tran temple","pho minh","phu day","tam chuc","keo","doi tam","truong chinh","tran thuong","bai dinh"]}]},
+
+{id:"n16",g:"g3",n:1,q:"Khung dẫn nói 05 câu của các em gồm những câu nào, và vì sao các em gọi nó là giàn giáo ngôn ngữ?",
+a:"Thưa thầy cô, khung gồm 5 câu: This is tên điểm đến; It is in địa phương, Ninh Binh Province; It is famous for đặc trưng nổi bật; You can see cảnh vật tiêu biểu; và I love it because cảm nhận cá nhân. Chúng em gọi là giàn giáo ngôn ngữ vì nó giúp học sinh có điểm tựa để bắt đầu lượt nói mạch lạc, giảm lúng túng. Khi đã quen, các bạn tự thêm ý của mình; ở vòng Sau, học sinh chỉ dựa vào khung này để tự diễn đạt, không cầm bản thuyết minh ạ.",
+p:[{t:"This is …",k:["this is"]},
+{t:"It is in …",k:["it is in"]},
+{t:"It is famous for …",k:["famous for"]},
+{t:"You can see …",k:["you can see"]},
+{t:"I love it because …",k:["i love it","because"]},
+{t:"Giải thích giàn giáo: điểm tựa, giảm lúng túng",k:["điểm tựa","lúng túng","bắt đầu","mạch lạc","hỗ trợ"]}]},
+
+{id:"n17",g:"g5",n:1,q:"Kết quả tăng như vậy thật sự là nhờ Bản đồ 3D, hay nhờ giáo viên dạy thêm trong thời gian đó?",
+a:"Thưa thầy cô, chúng em không quy riêng hiệu quả cho Bản đồ 3D. Báo cáo nêu rõ: vì là thiết kế một nhóm Trước – Sau không đối chứng, kết quả phản ánh tiến bộ sau toàn bộ hoạt động học tập kết hợp, gồm Bản đồ 3D, Bản thuyết minh mẫu 11 điểm đến và khung dẫn nói 05 câu. Để tách được đóng góp riêng của không gian 3D, ở vòng mở rộng chúng em sẽ bố trí thêm nhóm đối chứng học bằng tài liệu in ạ.",
+p:[{t:"Không quy riêng hiệu quả cho Bản đồ 3D",k:["không quy riêng","không chỉ nhờ","không riêng"]},
+{t:"Thiết kế một nhóm, không đối chứng",k:["không đối chứng","một nhóm","chưa có nhóm đối chứng"]},
+{t:"Kết quả của toàn bộ hoạt động kết hợp",k:["kết hợp","toàn bộ hoạt động"]},
+{t:"Gọi tên 3 thành phần: 3D, thuyết minh, khung 5 câu",k:["thuyết minh","khung"]},
+{t:"Hướng: nhóm đối chứng học tài liệu in",k:["tài liệu in","nhóm đối chứng"]}],
+trap:[{k:["hoàn toàn nhờ bản đồ","chỉ nhờ bản đồ","chứng minh bản đồ"],m:"Báo cáo không quy riêng hiệu quả cho Bản đồ 3D. Nói như vậy là vượt quá dữ liệu."}]},
+
+{id:"n18",g:"g1",n:1,q:"Trong quá trình làm dự án, khó khăn lớn nhất của các em là gì và các em đã vượt qua như thế nào?",
+a:"Thưa thầy cô, khó khăn đầu tiên là làm cho khung cảnh 3D sát thực tế: nhiều chi tiết ban đầu chưa đúng, như mái ngói chồng lấn ở Tràng An, nền sân ở Nhà lưu niệm cố Tổng Bí thư Trường Chinh hay lá cờ xuyên mái ở Phủ Dầy; chúng em xoay kiểm tra từng trạm, đối chiếu tài liệu Giáo dục địa phương rồi sửa lại. Khó khăn thứ hai là bấm giờ cho khách quan; chúng em luyện chuẩn hóa hai người đo trước vòng 1 để độ lệch không quá 2 giây ạ.",
+p:[{t:"Khó khăn: chi tiết 3D chưa sát thực tế",k:["sát thực tế","chưa đúng","chi tiết"]},
+{t:"Ví dụ cụ thể (mái ngói Tràng An, Phủ Dầy...)",k:["mái ngói","tràng an","phủ dầy","trường chinh","lá cờ"]},
+{t:"Cách vượt qua: đối chiếu tài liệu, sửa lại",k:["đối chiếu","sửa lại","kiểm tra từng trạm"]},
+{t:"Khó khăn: bấm giờ khách quan",k:["bấm giờ","khách quan"]},
+{t:"Luyện chuẩn hóa, lệch ≤ 2 giây",k:["luyện","chuẩn hóa","2 giây","hai giây"]}]},
+
+{id:"n19",g:"g3",n:1,q:"Thông tin lịch sử và văn hóa trên bản đồ, các em lấy từ đâu và làm sao đảm bảo là chính xác?",
+a:"Thưa thầy cô, chúng em thu thập tư liệu lịch sử, kiến trúc của 11 điểm đến và đối chiếu với tài liệu Giáo dục địa phương Ninh Bình. Thầy hướng dẫn, chuyên ngành Sư phạm Tiếng Anh, duyệt toàn bộ từ vựng, câu tiếng Anh và đáp án trắc nghiệm trước khi dùng. Người cho ý kiến độc lập cũng nhận xét nội dung bám sát Chương trình 2018 và Giáo dục địa phương. Ảnh đối chiếu trong bản đồ đều ghi rõ nguồn tham khảo tại từng trạm ạ.",
+p:[{t:"Đối chiếu tài liệu Giáo dục địa phương",k:["giáo dục địa phương","tài liệu"]},
+{t:"Giáo viên hướng dẫn duyệt nội dung",k:["duyệt","giáo viên","hướng dẫn"]},
+{t:"Ý kiến độc lập nhận xét phù hợp chương trình",k:["độc lập","2018","chương trình"]},
+{t:"Ghi rõ nguồn tham khảo",k:["nguồn"]}]},
+
+{id:"n20",g:"g2",n:1,q:"Nếu chỉ được nói những con số quan trọng nhất của đề tài, em sẽ nói những con số nào?",
+a:"Thưa thầy cô, trên 50 học sinh lớp 8: thời lượng nói tiếng Anh tăng từ 24,19 lên 41,38 giây, tăng 17,19 giây, 48 trên 50 bạn tăng; hiểu biết danh thắng tăng từ 5,39 lên 8,33 trên 10; mức độ sẵn sàng nói WTC tăng từ 2,87 lên 4,09 trên 5; số điểm đến giới thiệu được tăng từ 2,52 lên 7,92 trên 11. Cả bốn chỉ số đều có ý nghĩa thống kê với p nhỏ hơn 0,001 ạ.",
+p:[{t:"Cỡ mẫu 50 học sinh",k:["50","năm mươi"],s:1},
+{t:"Thời lượng nói 24,19 → 41,38 giây",k:["24.19","41.38","17.19"],s:1},
+{t:"Hiểu biết 5,39 → 8,33/10",k:["5.39","8.33","2.94"],s:1},
+{t:"WTC 2,87 → 4,09/5",k:["2.87","4.09","1.22"],s:1},
+{t:"Điểm đến 2,52 → 7,92/11",k:["2.52","7.92","5.4","5.40"],s:1},
+{t:"p < 0,001",k:["0.001","p nhỏ hơn"],s:1}]}
+];
+
+const VI_MARKS=/[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]/g;
+function isPlainTyped(text){
+  const letters=(text.match(/\p{L}/gu)||[]).length;
+  const marks=(text.toLowerCase().match(VI_MARKS)||[]).length;
+  return letters>30 && marks/letters<0.02;
+}
+function norm(s,strip){
+  s=String(s||'').normalize('NFC').toLowerCase();
+  if(strip){s=s.replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  s=s.replace(/%/g,' phần trăm ').replace(/</g,' nhỏ hơn ').replace(/>/g,' lớn hơn ');
+  if(strip)s=s.replace(/phần trăm/g,'phan tram').replace(/nhỏ hơn/g,'nho hon').replace(/lớn hơn/g,'lon hon');
+  for(let i=0;i<2;i++)s=s.replace(/(\d)\s*(?:,|\.|phẩy|phay|chấm|cham)\s*(\d)/g,'$1\u0001$2');
+  s=s.replace(/[^\p{L}\p{N}\u0001]+/gu,' ').replace(/\u0001/g,'.').replace(/\s+/g,' ').trim();
+  return ' '+s+' ';
+}
+function has(nt,alt,strip){
+  const a=norm(alt,strip).trim();
+  if(!a)return false;
+  return nt.indexOf(' '+a+' ')>=0;
+}
+function words(t){return (t||'').trim().split(/\s+/).filter(Boolean).length;}
+const FILLERS=['ờ','ừm','ừ','ơ','ầm','à ừ','kiểu như','thì là','nói chung là','kiểu kiểu'];
+const FILLERS_EN=['uh','um','er','erm','uhm'];
+function estimateSecs(text,en){const w=words(text);return Math.round(w/(en?2.2:2.7));}
+function durScore(s){
+  if(!s)return 0;
+  if(s>=28&&s<=50)return 2;
+  if((s>=25&&s<28)||(s>50&&s<=55))return 1.4;
+  if((s>=15&&s<25)||(s>55&&s<=70))return 0.8;
+  return 0.3;
+}
+function firstSentence(a){
+  let t=a.replace(/^(Thưa thầy cô|Thưa thầy|Thưa cô|Dạ thưa thầy cô|Kính thưa thầy cô),?\s*/i,'');
+  const m=t.match(/^[^.!?]*[.!?]/);
+  const f=(m?m[0]:t).trim();return f.charAt(0).toUpperCase()+f.slice(1);
+}
+function scoreAnswer(q,ans){
+  const text=(ans&&ans.text||'').trim();
+  const en=!!q.en;
+  const r={id:q.id,text,secs:0,secsKind:'',total:0,crit:{},hits:[],miss:[],tips:[],traps:[],grade:'',empty:false};
+  const w=words(text);
+  const nS=q.p.filter(p=>p.s).length, nY=q.p.length-nS;
+  const maxY=nY?(nS?4.5:6):0, maxS=nS?(nY?1.5:6):0;
+  r.crit={y:{got:0,max:maxY},s:{got:0,max:maxS},c:{got:0,max:2},d:{got:0,max:2}};
+  if(w<5){
+    r.empty=true;r.total=0;r.grade='Chưa trả lời';
+    r.miss=q.p.slice();
+    r.tips.push(w? 'Câu trả lời quá ngắn để chấm. Hãy nói thành câu trọn ý, khoảng 30–45 giây.' : 'Em chưa trả lời câu này. Hãy đọc câu mẫu bên dưới rồi luyện lại.');
+    return r;
+  }
+  const strip=isPlainTyped(text);
+  const nt=norm(text,strip);
+  // content
+  let yH=0,yT=0,sH=0,sT=0;
+  for(const p of q.p){
+    const ok=p.k.some(a=>has(nt,a,strip));
+    if(p.s){sT++;if(ok)sH++;}else{yT++;if(ok)yH++;}
+    (ok?r.hits:r.miss).push(p);
+  }
+  r.crit.y.got=yT?maxY*yH/yT:0;
+  r.crit.s.got=sT?maxS*sH/sT:0;
+  // structure
+  const ws=nt.trim().split(' ');
+  const head=' '+ws.slice(0,7).join(' ')+' ';
+  let c=0,opening=true,direct=false,close=true,fill=0;
+  if(en){
+    opening=true;c+=0.6;
+    direct=/^ (this is|hello|hi|welcome|good)/.test(head);
+    if(direct)c+=0.8;
+    c+=0.3;
+    for(const f of FILLERS_EN){const re=new RegExp(' '+f+' ','g');fill+=(nt.match(re)||[]).length;}
+  }else{
+    const op=strip?['thua','kinh thua','da thua','da']:['thưa','kính thưa','dạ thưa','dạ'];
+    opening=op.some(o=>head.indexOf(' '+o+' ')>=0);
+    if(opening)c+=0.6;
+    const first=' '+ws.slice(0,40).join(' ')+' ';
+    direct=q.p.some(p=>(!p.s||!nY)&&p.k.some(a=>has(first,a,strip)));
+    if(direct)c+=0.8;
+    const tail=' '+ws.slice(-8).join(' ')+' ';
+    close=strip?/ (a|cam on|xin cam on) $/.test(tail)||tail.indexOf(' cam on ')>=0:/ ạ $/.test(tail)||tail.indexOf(' cảm ơn ')>=0||tail.indexOf(' ạ ')>=0;
+    if(close)c+=0.3;
+    if(!strip)for(const f of FILLERS){const re=new RegExp(' '+f+' ','g');fill+=(nt.match(re)||[]).length;}
+  }
+  c+=Math.max(0,0.3-0.1*fill);
+  r.crit.c.got=c;
+  // duration
+  let secs=ans.secs, kind='đo';
+  if(!secs||!ans.spoken){secs=estimateSecs(text,en);kind='ước tính';}
+  r.secs=secs;r.secsKind=kind;
+  r.crit.d.got=durScore(en?secs+8:secs);
+  // traps
+  let pen=0;
+  for(const tr of (q.trap||[])){
+    if(tr.k.some(a=>has(nt,a,strip))){pen+=1.5;r.traps.push(tr.m);}
+  }
+  let tot=r.crit.y.got+r.crit.s.got+r.crit.c.got+r.crit.d.got-pen;
+  tot=Math.max(0,Math.min(10,tot));
+  r.total=Math.round(tot*10)/10;
+  r.grade=gradeOf(r.total);
+  // tips
+  for(const m of r.traps)r.tips.push(m);
+  if(!en&&!opening)r.tips.push('Mở đầu bằng “Thưa thầy cô,” để tạo thiện cảm với giám khảo.');
+  if(!direct)r.tips.push(en?'Bắt đầu ngay bằng câu “This is …” theo khung 5 câu.':'Trả lời thẳng vào câu hỏi ngay câu đầu, ví dụ: “'+firstSentence(q.a)+'”');
+  const missY=r.miss.filter(p=>!p.s), missS=r.miss.filter(p=>p.s);
+  if(missY.length)r.tips.push('Còn thiếu ý: '+missY.slice(0,3).map(p=>p.t).join('; ')+'.');
+  if(missS.length)r.tips.push('Dẫn thêm số liệu, minh chứng: '+missS.slice(0,2).map(p=>p.t).join('; ')+'. Con số cụ thể làm câu trả lời thuyết phục hơn.');
+  if(secs<(en?17:25))r.tips.push('Câu trả lời hơi ngắn (khoảng '+secs+' giây, '+kind+'). Nên nói 30–45 giây: thêm lý do và một con số.');
+  else if(secs>55)r.tips.push('Câu trả lời hơi dài (khoảng '+secs+' giây). Nên gói trong 30–45 giây, giữ ý chính và một con số.');
+  if(fill>=2)r.tips.push('Có '+fill+' từ đệm (ờ, ừm…). Hãy ngừng im lặng một nhịp thay cho từ đệm.');
+  if(!en&&!close&&opening)r.tips.push('Kết câu bằng “ạ” cho lễ phép, gọn gàng.');
+  if(!r.tips.length)r.tips.push('Câu trả lời đầy đủ, đúng trọng tâm và vừa thời lượng. Giữ phong độ này nhé!');
+  return r;
+}
+function gradeOf(t){return t>=8.5?'Xuất sắc':t>=7?'Tốt':t>=5.5?'Khá':t>=3.5?'Cần luyện thêm':'Chưa đạt';}
+function summarize(results){
+  const n=results.length;
+  const sum={y:[0,0],s:[0,0],c:[0,0],d:[0,0]};
+  let tot=0,secs=0,sn=0,answered=0;
+  for(const r of results){
+    tot+=r.total;
+    for(const k in sum){sum[k][0]+=r.crit[k].got;sum[k][1]+=r.crit[k].max;}
+    if(!r.empty){answered++;secs+=r.secs;sn++;}
+  }
+  const avg=n?Math.round(tot/n*10)/10:0;
+  return {avg,grade:gradeOf(avg),answered,n,avgSecs:sn?Math.round(secs/sn):0,
+    pct:Object.fromEntries(Object.entries(sum).map(([k,v])=>[k,v[1]?Math.round(v[0]/v[1]*100):null]))};
+}
+
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const LS='khkt-phongvan-v1';
+const store={get(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}},set(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}};
+const ICON={check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>',spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>'};
+
+/* ---------- settings ---------- */
+const saved=store.get();
+const S=Object.assign({name:'',cls:'',mode:'mock',count:8,order:'random',groups:Object.keys(GROUPS),voice:'auto',cvoice:'airy',rate:1},saved.settings||{});
+let history=saved.history||[];
+function persist(){store.set({settings:S,history});}
+
+/* ---------- capabilities ---------- */
+let dict=null,tts=null,sampler=null,dictDenied=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let nativeOK=!!SR;
+const STANDALONE=true;
+const UA=navigator.userAgent||'';
+const INAPP=/zalo|fban|fbav|fb_iab|instagram|messenger|line\/|tiktok|musical_ly|bytedance/i.test(UA);
+const ISANDROID=/android/i.test(UA),ISIOS=/iphone|ipad|ipod/i.test(UA);
+const KEYTIP='Cách nói thành chữ: trên điện thoại, bấm vào khung trả lời rồi bấm biểu tượng micro trên bàn phím. Trên máy tính Windows, bấm vào khung rồi nhấn phím Windows + H. Chữ hiện ra, em sửa lại nếu sai rồi bấm Kết thúc câu trả lời.';
+const canUse=!!(window.claude&&typeof window.claude.use==='function');
+function capText(){
+  const t=$('#capText');
+  if(STANDALONE){t.textContent=INAPP?'Micro không hoạt động trong Zalo hoặc Facebook. Em mở link bằng Chrome hoặc Safari nhé.':(SR&&nativeOK)?'Nhận giọng nói đã sẵn sàng. Lần đầu trình duyệt sẽ hỏi quyền dùng micro, em bấm Cho phép nhé.':'Trình duyệt này chưa nhận giọng nói. Em mở link bằng Chrome (điện thoại Android, máy tính) hoặc Safari (iPhone) nhé.';return;}
+  if(dict&&!dictDenied)t.textContent='Nhận giọng nói đã sẵn sàng: em nói, chữ tự hiện ra. Lần đầu trình duyệt sẽ hỏi quyền dùng micro.';
+  else t.textContent='Em trả lời bằng micro của bàn phím: trên điện thoại bấm biểu tượng micro trên bàn phím, trên máy tính Windows nhấn phím Windows + H. Em cũng có thể gõ câu trả lời.';
+}
+let capTimer=setTimeout(capText,STANDALONE?50:4000);
+if(STANDALONE){if(INAPP)$('#inappWarn').classList.remove('hidden');$('#ansText').readOnly=true;$('#ansHint').textContent='(chữ tự hiện khi em nói)';$('#ansText').placeholder='Bấm “Bắt đầu trả lời” rồi nói, lời em nói sẽ hiện ở đây.';}
+if(canUse){
+  window.claude.use('dictation').then(d=>{dict=d;if(d)wireDict();clearTimeout(capTimer);capText();}).catch(()=>{});
+  window.claude.use('tts').then(t=>{tts=t;if(t&&t.onState)t.onState(({state})=>setTalking(state==='speaking'));renderVoices();}).catch(()=>{});
+  window.claude.use('sample').then(s=>{sampler=s;if(s)$('#bClaude').classList.remove('hidden');}).catch(()=>{});
+}
+
+/* ---------- speech out ---------- */
+let speakId=0;
+function setTalking(on){$('#judge').classList.toggle('talking',!!on);if($('#jState'))$('#jState').textContent=on?'Đang đọc câu hỏi…':(rec.active?'Đang lắng nghe em trả lời':'Mời em trả lời');}
+const FEMALE=/tiếng việt|tieng viet|hoai\s*my|hoài\s*my|hoaimy|linh|google|female|\bnữ\b|\bmai\b|\blan\b|\bthu\b|\bha\b|\bvi-vn-x|samantha|zira|aria|jenny|sonia|libby|karen|moira|tessa|victoria|ava|allison|susan|serena|fiona/i;
+const MALE=/\ban\b|nam\s*minh|namminh|\bmale\b|david|mark|guy|ryan|george|daniel|alex|fred|tom\b|aaron|arthur/i;
+function langVoices(lang){
+  if(!('speechSynthesis' in window))return [];
+  return (speechSynthesis.getVoices()||[]).filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(lang));
+}
+function browserVoice(lang,femaleOnly){
+  const vs=langVoices(lang);
+  const fem=vs.filter(v=>FEMALE.test(v.name)&&!MALE.test(v.name));
+  const pick=fem.find(v=>/natural|online|neural/i.test(v.name))||fem[0];
+  if(pick)return pick;
+  if(femaleOnly)return null;
+  return vs.find(v=>!MALE.test(v.name))||vs[0]||null;
+}
+try{if('speechSynthesis' in window)speechSynthesis.getVoices();}catch(e){}
+let justCancelled=0;
+function stopSpeak(){speakId++;try{if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending)){speechSynthesis.cancel();justCancelled=Date.now();}}catch(e){}try{tts&&tts.stop&&tts.stop();}catch(e){}setTalking(false);}
+let voicesWaited=false;
+function voicesReady(){
+  if(!('speechSynthesis' in window))return Promise.resolve([]);
+  const now=speechSynthesis.getVoices()||[];
+  if(now.length||voicesWaited)return Promise.resolve(now);
+  voicesWaited=true;
+  return new Promise(res=>{let done=false;const fin=()=>{if(done)return;done=true;res(speechSynthesis.getVoices()||[]);};
+    try{speechSynthesis.addEventListener('voiceschanged',fin,{once:true});}catch(e){}setTimeout(fin,1500);});
+}
+let noViVoice=false;
+function warnVoice(on){noViVoice=on;const w=$('#voiceWarn');if(w)w.classList.toggle('hidden',!on);}
+async function speakBrowser(text,lang,id,femaleOnly){
+  if(!('speechSynthesis' in window))return false;
+  const all=await voicesReady();
+  if(id!==speakId)return false;
+  const v=browserVoice(lang,femaleOnly);
+  if(!v){
+    if(femaleOnly)return false;
+    if(all.length){if(lang==='vi')warnVoice(true);return false;}
+  }
+  if(justCancelled&&Date.now()-justCancelled<150)await new Promise(r=>setTimeout(r,150));
+  if(id!==speakId)return false;
+  return new Promise(res=>{
+    let settled=false;const fin=ok=>{if(!settled){settled=true;clearInterval(keep);res(ok);}};
+    let keep=null;
+    try{
+      const u=new SpeechSynthesisUtterance(text);
+      if(v){u.voice=v;u.lang=v.lang;}else u.lang=lang==='vi'?'vi-VN':'en-US';
+      u.rate=+S.rate;
+      u.onend=()=>fin(true);u.onerror=e=>fin(e&&e.error==='interrupted');
+      if(id===speakId)setTalking(true);
+      speechSynthesis.speak(u);
+      try{speechSynthesis.resume();}catch(e){}
+      keep=setInterval(()=>{try{if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();speechSynthesis.resume();}}catch(e){}},12000);
+      setTimeout(()=>fin(false),Math.max(8000,text.length*140));
+    }catch(e){fin(false);}
+  }).then(ok=>{if(id===speakId)setTalking(false);return ok;});
+}
+function speakClaude(text,lang,id){
+  if(!tts)return Promise.resolve(false);
+  setTalking(true);
+  return tts.speak(text,{language:lang,rate:+S.rate,voice:S.cvoice}).then(()=>true,()=>false).then(ok=>{if(id===speakId)setTalking(false);return ok;});
+}
+async function speak(text,lang){
+  stopSpeak();const id=speakId;lang=lang||'vi';
+  if(S.voice==='off')return false;
+  if(S.voice==='claude'&&tts)return speakClaude(text,lang,id);
+  if(S.voice!=='claude'){const ok=await speakBrowser(text,lang,id,true);if(ok||id!==speakId)return ok;}
+  if(tts&&S.voice!=='browser'){const ok=await speakClaude(text,lang,id);if(ok||id!==speakId)return ok;}
+  if(id!==speakId)return false;
+  return speakBrowser(text,lang,id,false);
+}
+
+/* ---------- voices ---------- */
+const CVOICES=[['airy','Giọng 1'],['glassy','Giọng 2'],['buttery','Giọng 3'],['rounded','Giọng 4']];
+function voiceInfo(){
+  const el=$('#voiceInfo');if(!el)return;
+  const bv=browserVoice('vi',true),any=browserVoice('vi',false);
+  let t;
+  if(S.voice==='off')t='Giám khảo không đọc, câu hỏi chỉ hiện bằng chữ.';
+  else if((S.voice==='auto'||S.voice==='browser')&&bv)t='Đang dùng giọng nữ của máy: '+bv.name+'.';
+  else if((S.voice==='auto'||S.voice==='claude')&&tts)t='Đang dùng giọng Claude ('+(CVOICES.find(c=>c[0]===S.cvoice)||CVOICES[0])[1]+'). Bấm từng giọng để nghe thử và chọn giọng nữ em thích.';
+  else if(any)t='Máy này chưa có giọng nữ tiếng Việt, tạm dùng giọng '+any.name+'. Trên máy tính, em mở bằng Microsoft Edge để có giọng nữ HoaiMy.';
+  else t='Máy này chưa có giọng đọc tiếng Việt, câu hỏi sẽ hiện bằng chữ. Trên máy tính, em mở bằng Microsoft Edge để có giọng nữ.';
+  el.textContent=t;
+}
+function renderVoices(){
+  const row=$('#cvRow');if(!row)return;
+  row.classList.toggle('hidden',!tts);
+  $('#cVoices').innerHTML=CVOICES.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${S.cvoice===v}">${l}</button>`).join('');
+  voiceInfo();
+}
+$('#cVoices').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.cvoice=b.dataset.v;persist();renderVoices();
+  stopSpeak();const id=speakId;speakClaude('Chào em, cô là giám khảo của buổi phỏng vấn hôm nay.','vi',id);});
+$('#bTestVoice').addEventListener('click',()=>speak('Chào em, cô là giám khảo của buổi phỏng vấn hôm nay. Mời em giới thiệu đề tài.','vi'));
+try{if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',voiceInfo);}catch(e){}
+setTimeout(voiceInfo,800);
+
+/* ---------- home ---------- */
+function renderHome(){
+  $('#fName').value=S.name||'';$('#fClass').value=S.cls||'';
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));
+  const counts=[[5,'5 câu'],[8,'8 câu'],[10,'10 câu'],[15,'15 câu'],[0,'Tất cả']];
+  $('#cCount').innerHTML=counts.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${S.count===v}">${l}</button>`).join('');
+  document.querySelectorAll('#cOrder .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.order)));
+  $('#cGroups').innerHTML=Object.entries(GROUPS).map(([k,l])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${S.groups.includes(k)}">${esc(l)} <span class="muted">(${BANK.filter(q=>q.g===k).length})</span></button>`).join('');
+  $('#sVoice').value=S.voice;$('#sRate').value=String(S.rate);renderVoices();
+  renderHistory();renderBank();
+}
+function renderHistory(){
+  if(!history.length){$('#histSec').classList.add('hidden');return;}
+  $('#histSec').classList.remove('hidden');
+  $('#hist').innerHTML=history.slice(0,6).map(h=>`<div class="it"><span><b>${esc(h.name)}</b> · ${esc(h.cls)} · ${esc(h.mode==='practice'?'Luyện tập':'Phỏng vấn thử')}, ${h.n} câu<br><span class="muted">${esc(h.date)}</span></span><span class="gradepill ${gpClass(h.score)}">${fmt(h.score)}/10</span></div>`).join('');
+}
+function renderBank(){
+  let html='';let no=0;
+  for(const [k,l] of Object.entries(GROUPS)){
+    html+=`<h3>${esc(l)}</h3>`;
+    for(const q of BANK.filter(x=>x.g===k)){
+      no++;
+      html+=`<details class="q"><summary><span class="no">${no}.</span><span>${esc(q.q)}${q.n?'<span class="tag">Câu hỏi thêm</span>':''}</span></summary><div class="body"><p style="margin:0 0 8px"><b>Trả lời mẫu:</b> ${esc(q.a)}</p><div class="pts">${q.p.map(p=>`<span class="pt hit">${ICON.check}${esc(p.t)}</span>`).join('')}</div></div></details>`;
+    }
+  }
+  $('#bank').innerHTML=html;
+}
+function gpClass(s){return s>=8.5?'gp-x':s>=7?'gp-t':s>=5.5?'gp-k':'gp-c';}
+$('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.mode;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));persist();});
+$('#cCount').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.count=+b.dataset.v;document.querySelectorAll('#cCount .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));persist();});
+$('#cOrder').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.order=b.dataset.v;document.querySelectorAll('#cOrder .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));persist();});
+$('#cGroups').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.v;
+  if(S.groups.includes(k)){if(S.groups.length===1){toast('Cần chọn ít nhất một nhóm câu hỏi');return;}S.groups=S.groups.filter(x=>x!==k);}else S.groups.push(k);
+  b.setAttribute('aria-pressed',String(S.groups.includes(k)));persist();});
+$('#sVoice').addEventListener('change',e=>{S.voice=e.target.value;persist();voiceInfo();});
+$('#sRate').addEventListener('change',e=>{S.rate=+e.target.value;persist();});
+
+$('#startForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#fName').value.trim().replace(/\s+/g,' '),cls=$('#fClass').value.trim();
+  $('#eName').textContent=name.length<2?'Em nhập họ và tên để giám khảo gọi tên nhé.':'';
+  $('#eClass').textContent=!cls?'Em nhập lớp, ví dụ 8A1.':'';
+  if(name.length<2){$('#fName').focus();return;}
+  if(!cls){$('#fClass').focus();return;}
+  S.name=name;S.cls=cls;persist();
+  startSession(pickQuestions());
+});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pickQuestions(){
+  let pool=BANK.filter(q=>S.groups.includes(q.g));
+  const n=S.count&&S.count<pool.length?S.count:pool.length;
+  let list;
+  if(S.order==='random'){
+    list=shuffle(pool).slice(0,n);
+    const must=pool.find(q=>q.id==='n1');
+    if(must&&!list.includes(must)){list[Math.floor(Math.random()*list.length)]=must;}
+  }else{
+    const order=Object.keys(GROUPS);
+    pool=pool.slice().sort((a,b)=>order.indexOf(a.g)-order.indexOf(b.g));
+    list=pool.slice(0,n);
+  }
+  return list;
+}
+
+/* ---------- session ---------- */
+let sess=null;
+const rec={active:false,t0:0,timer:null,startLen:0,voiceGot:false,native:null,media:null,chunks:[],stream:null,cdTimer:null,auto:null};
+function show(id){['home','run','submit','results'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
+function startSession(qs){
+  sess={qs,i:0,answers:new Array(qs.length).fill(null),mode:S.mode,name:S.name,cls:S.cls,greeted:false,results:null};
+  $('#practiceFb').innerHTML='';
+  show('run');askQuestion(0);
+}
+function askQuestion(i){
+  sess.i=i;const q=sess.qs[i],n=sess.qs.length;
+  $('#pLab').textContent=`Câu ${i+1}/${n}`;
+  $('#pMode').textContent=sess.mode==='practice'?'Luyện tập':'Phỏng vấn thử';
+  $('#pBar').style.width=(i/n*100)+'%';
+  $('#qText').textContent=q.q;
+  $('#qGroup').textContent=GROUPS[q.g];
+  $('#qNew').classList.toggle('hidden',!q.n);
+  const prev=sess.answers[i];
+  $('#ansText').value=prev?prev.text:'';
+  $('#ansText').placeholder=q.en?'Your answer in English… (This is … / It is in … / It is famous for … / You can see … / I love it because …)':'Lời em nói sẽ hiện ở đây. Em cũng có thể gõ, hoặc bấm micro trên bàn phím điện thoại để đọc.';
+  $('#partial').textContent='';
+  hideNote();resetTimer();setRecUI(false);
+  $('#practiceFb').innerHTML='';
+  $('#ansCard').classList.remove('hidden');
+  let say=`Câu hỏi số ${i+1}. ${q.q}`;
+  if(!sess.greeted){say=`Chào em ${sess.name}, lớp ${sess.cls}. Cô là giám khảo của buổi phỏng vấn hôm nay. Chúng ta bắt đầu nhé. `+say;sess.greeted=true;}
+  $('#jState').textContent='Đang đọc câu hỏi…';
+  speak(say,'vi').then(()=>{if(!rec.active)$('#jState').textContent='Mời em trả lời';});
+  $('#bRec').focus({preventScroll:true});
+}
+$('#bReplay').addEventListener('click',()=>{if(rec.active){toast('Em đang trả lời, kết thúc câu trả lời trước khi nghe lại nhé');return;}speak(sess.qs[sess.i].q,'vi');});
+
+function resetTimer(){clearInterval(rec.timer);$('#tSec').textContent='0';setRing(0);}
+function setRing(s){
+  const C=276.5,p=Math.min(s/60,1);const pg=$('#ringPg');
+  pg.style.strokeDashoffset=String(C*(1-p));
+  pg.style.stroke=s===0?'var(--brand2)':s<30?'var(--warn)':s<=45?'var(--good)':s<=60?'var(--warn)':'var(--bad)';
+}
+function setRecUI(on){
+  $('#actIdle').classList.toggle('hidden',on);$('#actRec').classList.toggle('hidden',!on);
+  $('#bDone').classList.toggle('hidden',on);$('#bClear').classList.toggle('hidden',on);
+  if(!on){$('#rS1').textContent='Sẵn sàng trả lời';$('#rS2').textContent='Nên nói 30–45 giây. Bấm nút bên dưới rồi bắt đầu nói.';}
+}
+function showNote(t,ok){const n=$('#recNote');n.textContent=t;n.classList.toggle('ok',!!ok);n.classList.remove('hidden');}
+function hideNote(){$('#recNote').classList.add('hidden');}
+
+function wireDict(){
+  dict.onPartial(({text})=>{if(rec.active){$('#partial').textContent=text||'';if(text)rec.voiceGot=true;}});
+  dict.onFinal(({text})=>{if(!text)return;appendText(text);$('#partial').textContent='';rec.voiceGot=true;});
+  dict.onState(({state,reason})=>{
+    if(state==='idle'&&rec.active&&reason&&reason!=='stopped'){
+      showNote(reason==='hidden'?'Micro đã dừng vì em chuyển sang cửa sổ khác. Em có thể gõ tiếp hoặc bấm “Kết thúc câu trả lời”.':'Micro đã dừng. Em có thể gõ tiếp rồi bấm “Kết thúc câu trả lời”.');
+    }
+  });
+}
+function appendText(t){const ta=$('#ansText');const cur=ta.value.replace(/\s+$/,'');ta.value=(cur?cur+' ':'')+t.trim();ta.scrollTop=ta.scrollHeight;}
+
+$('#bRec').addEventListener('click',()=>{
+  const q=sess.qs[sess.i];
+  let listening=false;
+  if(STANDALONE&&(INAPP||!SR||!nativeOK)){showNote(INAPP?'Micro không hoạt động trong Zalo hoặc Facebook. Em bấm dấu ba chấm (…) ở góc trên, chọn “Mở bằng trình duyệt” rồi luyện lại nhé.':'Trình duyệt này không cho dùng micro. Em mở link bằng Chrome (Android, máy tính) hoặc Safari (iPhone), rồi bấm Cho phép khi được hỏi quyền micro nhé.');return;}
+  if(dict&&!dictDenied){
+    try{stopSpeak();}catch(e){}
+    listening=true;
+    dict.start().catch(err=>{
+      const code=err&&(err.code||err.message||'');
+      if(String(code).includes('not_granted')){dictDenied=true;capText();showNote('Em chưa cho phép dùng micro, nên hãy gõ câu trả lời hoặc dùng micro trên bàn phím. Đồng hồ vẫn bấm giờ.');}
+      else if(String(code).includes('busy')){showNote('Micro đang bận, em thử bấm lại sau một giây nhé.');}
+      else showNote('Chưa bật được micro. Em gõ câu trả lời hoặc dùng micro trên bàn phím nhé, đồng hồ vẫn bấm giờ.');
+    });
+  }else{
+    stopSpeak();
+    if(nativeOK&&(STANDALONE||window.top===window.self))listening=startNative(q.en?'en-US':'vi-VN');
+  }
+  if(!(STANDALONE&&(ISANDROID||ISIOS)))startMedia();
+  rec.active=true;rec.voiceGot=false;rec.startLen=$('#ansText').value.length;
+  setRecUI(true);
+  $('#rS1').innerHTML='<span class="live">Đang nghe</span>';
+  $('#rS2').textContent=listening?'Em nói rõ ràng, chữ sẽ tự hiện ở khung bên dưới.':'Đồng hồ đang chạy. Em nói bằng micro của bàn phím hoặc gõ vào khung bên dưới.';
+  if(!listening&&!STANDALONE)showNote(KEYTIP,true);
+  if(STANDALONE)hideNote();
+  $('#jState').textContent='Đang lắng nghe em trả lời';
+  if(!listening)$('#ansText').focus();
+  // countdown
+  let c=3;const cd=$('#countdown');$('#cNum').textContent=c;cd.classList.remove('hidden');
+  clearInterval(rec.cdTimer);
+  rec.cdTimer=setInterval(()=>{c--;if(c>0){$('#cNum').textContent=c;return;}
+    clearInterval(rec.cdTimer);cd.classList.add('hidden');
+    rec.t0=Date.now();
+    rec.timer=setInterval(()=>{
+      const s=Math.floor((Date.now()-rec.t0)/1000);$('#tSec').textContent=s;setRing(s);
+      if(s===60)toast('Đã 60 giây, em nên kết thúc ý nhé');
+      if(s>=90)endAnswer(true);
+    },250);
+  },700);
+});
+function startNative(lang){
+  try{
+    const r=new SR();r.lang=lang;r.continuous=!ISANDROID;r.interimResults=true;r.maxAlternatives=1;
+    r.onresult=ev=>{let interim='';for(let k=ev.resultIndex;k<ev.results.length;k++){const res=ev.results[k];if(res.isFinal){appendText(res[0].transcript);rec.voiceGot=true;}else interim+=res[0].transcript;}$('#partial').textContent=interim;if(interim)rec.voiceGot=true;};
+    r.onerror=ev=>{
+      if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){nativeOK=false;capText();showNote(STANDALONE?'Em chưa cho phép dùng micro. Em bấm biểu tượng ổ khóa cạnh địa chỉ trang, bật Micro rồi tải lại trang nhé.':'Trình duyệt không cho dùng micro trong trang này. Em gõ hoặc dùng micro trên bàn phím nhé, đồng hồ vẫn bấm giờ.');}
+      else if(ev.error==='audio-capture')showNote('Không tìm thấy micro. Em kiểm tra micro của máy rồi thử lại nhé.');
+      else if(ev.error==='network')showNote('Nhận giọng nói cần có mạng Internet. Em kiểm tra kết nối rồi thử lại nhé.');
+    };
+    r.onend=()=>{const t=$('#partial').textContent.trim();if(t&&ISANDROID){appendText(t);$('#partial').textContent='';}
+      if(rec.active&&rec.native===r&&nativeOK){setTimeout(()=>{if(rec.active&&rec.native===r){try{r.start();}catch(e){}}},120);}};
+    r.start();rec.native=r;return true;
+  }catch(e){nativeOK=false;return false;}
+}
+function startMedia(){
+  rec.chunks=[];rec.media=null;
+  if(!navigator.mediaDevices||!window.MediaRecorder)return;
+  navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{
+    if(!rec.active){st.getTracks().forEach(t=>t.stop());return;}
+    rec.stream=st;const m=new MediaRecorder(st);rec.media=m;
+    m.ondataavailable=e=>{if(e.data&&e.data.size)rec.chunks.push(e.data);};
+    m.start();
+  }).catch(()=>{});
+}
+function stopMedia(){
+  return new Promise(res=>{
+    const m=rec.media;
+    const done=()=>{try{rec.stream&&rec.stream.getTracks().forEach(t=>t.stop());}catch(e){}rec.stream=null;
+      res(rec.chunks.length?URL.createObjectURL(new Blob(rec.chunks,{type:(m&&m.mimeType)||'audio/webm'})):null);};
+    if(!m||m.state==='inactive'){done();return;}
+    m.onstop=done;try{m.stop();}catch(e){done();}
+    setTimeout(done,1500);
+  });
+}
+$('#bStop').addEventListener('click',()=>endAnswer(false));
+$('#bClear').addEventListener('click',()=>{if(rec.active)return;$('#ansText').value='';$('#partial').textContent='';resetTimer();hideNote();});
+$('#bDone').addEventListener('click',()=>endAnswer(false));
+$('#bSkip').addEventListener('click',()=>{if(rec.active)stopAll();stopSpeak();sess.answers[sess.i]={text:'',secs:0,spoken:false};next();});
+async function stopAll(){
+  rec.active=false;clearInterval(rec.timer);clearInterval(rec.cdTimer);$('#countdown').classList.add('hidden');
+  const p=[];
+  if(dict&&!dictDenied)p.push(Promise.race([dict.stop().catch(()=>{}),new Promise(r=>setTimeout(r,2500))]));
+  if(rec.native){const r=rec.native;rec.native=null;try{r.stop();}catch(e){}}
+  await Promise.all(p);
+  const left=$('#partial').textContent.trim();
+  if(left){appendText(left);$('#partial').textContent='';}
+  return stopMedia();
+}
+let ending=false;
+async function endAnswer(auto){
+  if(ending)return;ending=true;
+  try{
+    const wasRec=rec.active;let secs=0,audio=null;
+    if(wasRec){secs=rec.t0?Math.round((Date.now()-rec.t0)/1000):0;$('#rS1').textContent='Đang lưu câu trả lời…';audio=await stopAll();}
+    const text=$('#ansText').value.trim();
+    if(!text){
+      setRecUI(false);resetTimer();
+      showNote(STANDALONE?(wasRec?'Chưa nghe được câu trả lời. Em nói to, rõ hơn rồi bấm “Bắt đầu trả lời” để nói lại, hoặc bấm “Bỏ qua câu này”.':'Em bấm “Bắt đầu trả lời” và nói câu trả lời, hoặc bấm “Bỏ qua câu này”.'):(wasRec?'Chưa nghe được câu trả lời. Em bấm “Bắt đầu trả lời” và nói lại, gõ câu trả lời, hoặc bấm “Bỏ qua câu này”.':'Em hãy trả lời bằng giọng nói hoặc gõ vào khung trước khi kết thúc, hoặc bấm “Bỏ qua câu này”.'));
+      return;
+    }
+    const grew=wasRec&&text.length>rec.startLen+3;
+    sess.answers[sess.i]={text,secs:grew?secs:0,spoken:grew,audio};
+    if(auto)toast('Đã hết 90 giây, app tự kết thúc câu trả lời');
+    setRecUI(false);
+    if(sess.mode==='practice'){showPracticeFeedback();}
+    else next();
+  }finally{ending=false;}
+}
+function next(){
+  if(sess.i<sess.qs.length-1){if(sess.mode!=='practice')toast('Đã ghi nhận câu trả lời');askQuestion(sess.i+1);}
+  else{stopSpeak();if(sess.mode==='practice')finish();else showSubmit();}
+}
+function showPracticeFeedback(){
+  const q=sess.qs[sess.i];const r=scoreAnswer(q,sess.answers[sess.i]);
+  $('#ansCard').classList.add('hidden');
+  const last=sess.i===sess.qs.length-1;
+  const box=$('#practiceFb');box.innerHTML='';
+  const card=resultCard(q,r,sess.i,sess.answers[sess.i],true);
+  box.appendChild(card);
+  const bar=document.createElement('div');bar.className='endbar';
+  bar.innerHTML=`<button class="btn" type="button" id="pfRetry">Thử lại câu này</button><button class="btn primary" type="button" id="pfNext">${last?'Xem tổng kết':'Câu tiếp theo'}</button>`;
+  box.appendChild(bar);
+  $('#pfRetry').onclick=()=>{askQuestion(sess.i);};
+  $('#pfNext').onclick=()=>next();
+  $('#jState').textContent='Đã chấm xong câu này';
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- exit dialog ---------- */
+function dialog(title,body,buttons){
+  const root=$('#dlgRoot');
+  root.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="card"><h3 id="dlgT">${esc(title)}</h3><p class="muted" style="margin:0 0 16px">${esc(body)}</p><div class="row" id="dlgB"></div></div></div>`;
+  buttons.forEach(b=>{const el=document.createElement('button');el.type='button';el.className='btn '+(b.cls||'');el.textContent=b.label;el.onclick=()=>{root.innerHTML='';b.fn&&b.fn();};$('#dlgB').appendChild(el);});
+  $('#dlgB button').focus();
+}
+$('#bExit').addEventListener('click',()=>{
+  const answered=sess.answers.filter(a=>a&&a.text).length;
+  dialog('Dừng buổi phỏng vấn?',answered?`Em đã trả lời ${answered} câu. Em có thể nộp bài ngay để chấm những câu đã trả lời.`:'Em chưa trả lời câu nào.',[
+    {label:'Tiếp tục phỏng vấn',cls:'primary'},
+    ...(answered?[{label:'Nộp bài ngay',fn:async()=>{if(rec.active)await stopAll();stopSpeak();sess.qs=sess.qs.filter((q,i)=>sess.answers[i]);sess.answers=sess.answers.filter(a=>a);finish();}}]:[]),
+    {label:'Về trang đầu',cls:'ghost',fn:async()=>{if(rec.active)await stopAll();stopSpeak();show('home');renderHome();}}
+  ]);
+});
+
+/* ---------- submit ---------- */
+function showSubmit(){
+  show('submit');
+  const n=sess.qs.length,done=sess.answers.filter(a=>a&&a.text).length;
+  $('#subInfo').textContent=`${sess.name} · Lớp ${sess.cls} · Đã trả lời ${done}/${n} câu. `+(STANDALONE?'Em xem lại câu trả lời rồi bấm Nộp bài.':'Em có thể sửa lại chữ trước khi nộp bài.');
+  const list=$('#subList');list.innerHTML='';
+  sess.qs.forEach((q,i)=>{
+    const a=sess.answers[i];const it=document.createElement('div');it.className='it';
+    it.innerHTML=`<div class="q">Câu ${i+1}. ${esc(q.q)}</div>`;
+    const ta=document.createElement('textarea');ta.className='input';ta.style.minHeight='90px';ta.style.marginTop='8px';ta.value=a?a.text:'';ta.setAttribute('aria-label','Câu trả lời câu '+(i+1));ta.placeholder='Chưa trả lời';if(STANDALONE)ta.readOnly=true;
+    ta.addEventListener('input',()=>{const o=sess.answers[i]||{secs:0,spoken:false};o.text=ta.value;sess.answers[i]=o;});
+    it.appendChild(ta);list.appendChild(it);
+  });
+}
+$('#bBackRun').addEventListener('click',()=>{show('run');askQuestion(sess.qs.length-1);});
+$('#bSubmit').addEventListener('click',()=>finish());
+
+/* ---------- results ---------- */
+function finish(){
+  sess.results=sess.qs.map((q,i)=>scoreAnswer(q,sess.answers[i]||{text:''}));
+  const sm=summarize(sess.results);sess.summary=sm;
+  const d=new Date();
+  history.unshift({name:sess.name,cls:sess.cls,mode:sess.mode,n:sess.qs.length,score:sm.avg,date:d.toLocaleDateString('vi-VN')+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})});
+  history=history.slice(0,20);persist();
+  renderResults();show('results');
+  speak(`${sess.name} được ${fmt(sm.avg)} trên 10 điểm. ${sm.avg>=7?'Chúc mừng em!':'Em xem gợi ý bên dưới để luyện thêm nhé.'}`,'vi');
+}
+const CRIT=[['y','Ý chính'],['s','Số liệu & minh chứng'],['c','Cấu trúc trả lời'],['d','Thời lượng 30–45 giây']];
+function renderResults(){
+  const sm=sess.summary;const C=2*Math.PI*62;
+  const col=sm.avg>=8.5?'var(--good)':sm.avg>=7?'var(--brand2)':sm.avg>=5.5?'var(--warn)':'var(--bad)';
+  const best=sess.results.reduce((b,r,i)=>r.total>(b?b.r.total:-1)?{r,i}:b,null);
+  const worst=sess.results.reduce((b,r,i)=>r.total<(b?b.r.total:99)?{r,i}:b,null);
+  let msg=sm.avg>=8.5?'Rất thuyết phục! Em đã sẵn sàng trước Ban Giám khảo.':sm.avg>=7?'Tốt lắm. Luyện thêm vài câu yếu là em sẽ rất chắc.':sm.avg>=5.5?'Khá. Em cần thêm số liệu và trả lời thẳng vào câu hỏi hơn.':'Em cần luyện thêm. Đọc kỹ câu mẫu rồi thử lại các câu dưới 6 điểm nhé.';
+  $('#sumCard').innerHTML=`
+   <div class="score-big"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" stroke="var(--ring-track)"/><circle cx="75" cy="75" r="62" stroke="${col}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sm.avg/10)}"/></svg><div class="v"><div><b>${fmt(sm.avg)}</b><small>trên 10 điểm</small></div></div></div>
+   <div>
+     <div class="row"><h2 style="font-size:24px">${esc(sess.name)}</h2><span class="muted">Lớp ${esc(sess.cls)}</span><span class="gradepill ${gpClass(sm.avg)}">${esc(sm.grade)}</span></div>
+     <p style="margin:6px 0 0">${esc(msg)}</p>
+     <div class="crits">${CRIT.map(([k,l])=>sm.pct[k]==null?'':`<div class="crit"><div class="l"><span>${l}</span><span>${sm.pct[k]}%</span></div><div class="bar"><i style="width:${sm.pct[k]}%"></i></div></div>`).join('')}</div>
+     <div class="stats"><span>Đã trả lời <b>${sm.answered}/${sm.n}</b> câu</span><span>Thời lượng trung bình <b>${sm.avgSecs} giây</b></span>${best&&sm.n>1?`<span>Tốt nhất <b>câu ${best.i+1}</b></span><span>Cần luyện <b>câu ${worst.i+1}</b></span>`:''}</div>
+   </div>`;
+  const list=$('#qList');list.innerHTML='';
+  sess.qs.forEach((q,i)=>list.appendChild(resultCard(q,sess.results[i],i,sess.answers[i])));
+  const low=sess.results.filter(r=>r.total<6).length;
+  $('#bRetryLow').textContent=low?`Luyện lại ${low} câu dưới 6 điểm`:'Luyện lại toàn bộ';
+  $('#claudeNote').classList.add('hidden');
+  $('#bClaude').disabled=false;$('#bClaude').textContent='Nhờ Claude nhận xét sâu';
+}
+function highlight(text,miss){
+  const low=text.toLowerCase();const ranges=[];
+  for(const p of miss)for(const a of p.k){
+    const vars=[a.toLowerCase(),a.toLowerCase().replace(/(\d)\.(\d)/g,'$1,$2')];
+    for(const v of vars){if(v.length<2)continue;let idx=low.indexOf(v);
+      while(idx>=0){const pre=low[idx-1],post=low[idx+v.length];
+        if(!(pre&&/[\p{L}\p{N}]/u.test(pre))&&!(post&&/[\p{L}\p{N}]/u.test(post))){ranges.push([idx,idx+v.length]);break;}
+        idx=low.indexOf(v,idx+1);}}
+  }
+  ranges.sort((a,b)=>a[0]-b[0]);const m=[];
+  for(const r of ranges){if(m.length&&r[0]<=m[m.length-1][1])m[m.length-1][1]=Math.max(m[m.length-1][1],r[1]);else m.push(r.slice());}
+  let out='',pos=0;for(const [s,e] of m){out+=esc(text.slice(pos,s))+'<mark>'+esc(text.slice(s,e))+'</mark>';pos=e;}
+  return out+esc(text.slice(pos));
+}
+function resultCard(q,r,i,ans,open){
+  const d=document.createElement('details');d.className='card qres';if(open)d.open=true;d.id='res-'+q.id;
+  const sc=r.total;const cls=gpClass(sc);
+  const modelSecs=estimateSecs(q.a,q.en);
+  d.innerHTML=`<summary><span class="sc ${cls}">${fmt(sc)}</span><span class="qt"><small>Câu ${i+1} · ${esc(GROUPS[q.g])}</small>${esc(q.q)}</span>${ICON.chev}</summary>
+  <div class="qbody">
+    <div class="box"><h4>CÂU TRẢ LỜI CỦA EM${r.empty?'':` · khoảng ${r.secs} giây (${esc(r.secsKind==='đo'?'đo bằng đồng hồ':'ước tính theo số chữ')})`}</h4><p>${r.text?esc(r.text):'<span class="muted">Chưa trả lời</span>'}</p>${ans&&ans.audio?`<audio controls src="${esc(ans.audio)}" style="width:100%;margin-top:8px"></audio>`:''}</div>
+    <div class="mini">${CRIT.map(([k,l])=>r.crit[k].max?`<div>${l}<b>${fmt(r.crit[k].got)}/${fmt(r.crit[k].max)}</b><div class="bar"><i style="width:${Math.round(r.crit[k].got/r.crit[k].max*100)}%"></i></div></div>`:'').join('')}</div>
+    <div><h4 style="margin:0 0 6px;font-size:13px;color:var(--muted)">CÁC Ý GIÁM KHẢO MONG ĐỢI</h4><div class="pts">${r.hits.map(p=>`<span class="pt hit">${ICON.check}${esc(p.t)}</span>`).join('')}${r.miss.map(p=>`<span class="pt miss">${ICON.x}${esc(p.t)}</span>`).join('')}</div></div>
+    <div class="box"><h4>GỢI Ý ĐỂ HAY HƠN</h4><ul class="tips">${r.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+    <div class="box model"><h4>CÂU TRẢ LỜI MẪU · khoảng ${modelSecs} giây${r.miss.length&&!r.empty?' · phần tô màu là ý em còn thiếu':''}</h4><p>${r.empty?esc(q.a):highlight(q.a,r.miss)}</p>
+      <div class="row" style="margin-top:10px"><button class="btn" type="button" data-say="${esc(q.id)}">${ICON.spk}Nghe câu mẫu</button></div></div>
+    <div class="box claudebox hidden" data-claude="${esc(q.id)}"><h4>CLAUDE NHẬN XÉT</h4><p class="cl-n"></p><p class="cl-g" style="margin-top:8px"></p></div>
+  </div>`;
+  d.querySelector('[data-say]').addEventListener('click',()=>speak(q.a,q.en?'en':'vi'));
+  return d;
+}
+$('#bNew').addEventListener('click',()=>{stopSpeak();show('home');renderHome();});
+$('#bRetryLow').addEventListener('click',()=>{
+  stopSpeak();
+  let qs=sess.qs.filter((q,i)=>sess.results[i].total<6);if(!qs.length)qs=sess.qs.slice();
+  S.name=sess.name;S.cls=sess.cls;S.mode=sess.mode;startSession(qs);
+});
+$('#bCopy').addEventListener('click',()=>{
+  const sm=sess.summary;
+  let t=`KẾT QUẢ LUYỆN PHỎNG VẤN KHKT\n${sess.name} - Lớp ${sess.cls} - ${sess.mode==='practice'?'Luyện tập':'Phỏng vấn thử'}\nĐiểm trung bình: ${fmt(sm.avg)}/10 (${sm.grade})\n`;
+  t+=CRIT.map(([k,l])=>sm.pct[k]==null?'':`${l}: ${sm.pct[k]}%`).filter(Boolean).join(' | ')+'\n\n';
+  sess.qs.forEach((q,i)=>{const r=sess.results[i];t+=`Câu ${i+1} (${fmt(r.total)}/10): ${q.q}\nTrả lời: ${r.text||'(chưa trả lời)'}\n\n`;});
+  const ok=()=>toast('Đã sao chép kết quả, em có thể dán gửi thầy cô');
+  try{navigator.clipboard.writeText(t).then(ok,()=>fallbackCopy(t));}catch(e){fallbackCopy(t);}
+});
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();toast(ok?'Đã sao chép kết quả':'Trình duyệt chặn sao chép. Em chụp màn hình kết quả nhé.');}
+
+/* ---------- Claude deep feedback ---------- */
+$('#bClaude').addEventListener('click',()=>{
+  if(!sampler)return;
+  const items=sess.qs.map((q,i)=>({id:q.id,cau_hoi:q.q,cau_mau:q.a,y_chinh:q.p.map(p=>p.t),tra_loi_cua_hoc_sinh:sess.results[i].text||'(không trả lời)',diem_may_cham:sess.results[i].total}));
+  const prompt=`Bạn là giám khảo cuộc thi Khoa học kỹ thuật cấp THCS, lĩnh vực Khoa học xã hội và hành vi. Đề tài: Bản đồ du lịch tương tác 3D "Đại sứ du lịch trẻ Ninh Bình" giúp 50 học sinh lớp 8 tự tin giới thiệu 11 danh thắng bằng tiếng Anh (thiết kế Trước - Sau một nhóm, không đối chứng).
+Nhiệm vụ: nhận xét từng câu trả lời của một học sinh lớp 8 và viết lại câu trả lời gợi ý hay hơn.
+Quy tắc:
+- Viết tiếng Việt, giọng thân thiện, xưng "em" với học sinh.
+- Chỉ dùng sự kiện và số liệu có trong "cau_mau" và "y_chinh". Không bịa số liệu, tên, nguồn mới.
+- Nhận xét 2–3 câu: điểm hay, điểm thiếu, cách nói thuyết phục hơn.
+- Câu gợi ý: 60–100 chữ, mở đầu "Thưa thầy cô," (trừ câu bằng tiếng Anh thì viết tiếng Anh theo khung This is / It is in / It is famous for / You can see / I love it because), trả lời thẳng câu hỏi ngay câu đầu, có ít nhất một con số nếu câu mẫu có, giữ lại ý hay của học sinh, trung thực về hạn chế.
+- Trả về đúng JSON: {"tong_quan":"2-3 câu nhận xét chung","cau":[{"id":"...","nhan_xet":"...","goi_y":"..."}]}
+Dữ liệu: ${JSON.stringify(items)}`;
+  const b=$('#bClaude');b.disabled=true;b.textContent='Claude đang đọc bài…';
+  const note=$('#claudeNote');note.classList.add('ok');
+  sampler.json(prompt).then(res=>{
+    if(!res||typeof res!=='object')throw {code:'bad'};
+    if(res.tong_quan){note.textContent='Claude nhận xét chung: '+String(res.tong_quan);note.classList.remove('hidden');}
+    for(const c of (Array.isArray(res.cau)?res.cau:[])){
+      const box=document.querySelector(`[data-claude="${CSS.escape(String(c.id||''))}"]`);if(!box)continue;
+      box.querySelector('.cl-n').textContent=String(c.nhan_xet||'');
+      box.querySelector('.cl-g').textContent=c.goi_y?'Gợi ý: '+String(c.goi_y):'';
+      box.classList.remove('hidden');
+    }
+    b.textContent='Đã có nhận xét của Claude';
+  }).catch(err=>{
+    const code=err&&err.code;
+    if(code==='not_granted'){b.classList.add('hidden');note.textContent='Em chưa cho phép hỏi Claude, nên phần này được ẩn đi.';}
+    else if(code==='rate_limited'){b.disabled=false;b.textContent='Nhờ Claude nhận xét sâu';note.textContent='Claude đang bận, em thử lại sau ít phút nhé.';}
+    else{b.disabled=false;b.textContent='Nhờ Claude nhận xét sâu';note.textContent='Chưa lấy được nhận xét của Claude. Em thử lại sau nhé.';}
+    note.classList.remove('ok');note.classList.remove('hidden');
+  });
+});
+
+/* ---------- misc ---------- */
+let toastT;
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.add('hidden'),2600);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dlgRoot').innerHTML){$('#dlgRoot').innerHTML='';}});
+renderHome();
+}
+</script>
+</body>
+</html>
